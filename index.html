@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Residência Caraíba · Vista Alta Imóveis</title>
+<meta name="description" content="Residência Caraíba, no Vale do São Francisco, na primeira luz da manhã: dê a volta na casa, entre pela porta pivotante e conheça cada ambiente.">
+<meta name="theme-color" content="#f2ede4">
+<meta property="og:title" content="Residência Caraíba · Vale do São Francisco">
+<meta property="og:description" content="Dê a volta na casa, entre pela porta pivotante e conheça cada ambiente.">
+<meta property="og:image" content="fotos/fachada-1920.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317140f'/%3E%3Cpath d='M7 25h18M9 25V14l7-5 7 5v11M14 25v-6h4v6' fill='none' stroke='%23f1bd73' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preload" href="fontes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ================= Fontes =================
+   Cormorant Garamond: serifada fina dos títulos (licença aberta SIL OFL).
+   Mona Sans: textos e menus. */
+@font-face { font-family: "Mona Sans"; src: url(fontes/mona-sans.woff2) format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: block; }
+@font-face { font-family: "Cormorant Garamond"; src: url(fontes/cormorant-garamond.woff2) format("woff2"); font-weight: 300 700; font-display: block; }
+
+/* ================= Cores (tiradas das imagens de dia) ================= */
+:root {
+  --pedra: #f2ede4;      /* travertino: fundo claro */
+  --areia: #e7dfd1;      /* travertino mais escuro: linhas e caixas */
+  --tinta: #17140f;      /* quase preto quente: texto sobre o claro */
+  --tinta-2: rgba(23, 20, 15, .62);
+  --branco: #fbf8f2;     /* texto sobre as fotos */
+  --branco-2: rgba(251, 248, 242, .74);
+  --sol: #f1bd73;        /* dourado do sol da tarde (único destaque sobre foto) */
+  --bronze: #8a5a22;     /* o mesmo dourado, escuro, para ler sobre o claro */
+  --agua: #9cc9cf;
+  --serif: "Cormorant Garamond", "Times New Roman", serif;
+  --margem: clamp(20px, 5.4vw, 88px);
+}
+
+/* ================= Base ================= */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--pedra); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { font-family: "Mona Sans", system-ui, sans-serif; color: var(--tinta); background: var(--pedra); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+img { display: block; max-width: 100%; }
+.serif { font-family: var(--serif); font-weight: 300; line-height: 1; letter-spacing: -.01em; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.num { font-variant-numeric: tabular-nums; }
+/* rótulo: traço fino + texto curto */
+.rotulo { display: inline-flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 500; color: var(--bronze); }
+.rotulo::before { content: ""; width: 32px; height: 1px; background: currentColor; }
+.sobre-foto .rotulo { color: var(--sol); }
+
+/* ================= Topo ================= */
+.topo { position: fixed; inset: 0 0 auto; z-index: 30; display: flex; justify-content: space-between; align-items: center; padding: 24px var(--margem); color: var(--branco); pointer-events: none; transition: color .6s; }
+.topo > * { pointer-events: auto; }
+.topo::before { content: ""; position: absolute; inset: 0 0 -40px; z-index: -1; background: linear-gradient(rgba(14,12,9,.34), rgba(14,12,9,0)); transition: opacity .6s; pointer-events: none; }
+.topo { transition: color .6s, transform .7s cubic-bezier(.7, 0, .2, 1); }
+.topo.escondido, .topo.fora { transform: translateY(-110%); }   /* fora = sobre as seções de texto: o menu sai de cima dos títulos */
+.topo.claro { color: var(--tinta); }
+.topo.claro::before { opacity: 0; }
+.marca { display: flex; align-items: center; gap: 11px; font-weight: 600; font-size: 15px; }
+.marca svg { width: 22px; height: 22px; }
+.menu { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 34px); font-size: 14px; }
+.menu a { position: relative; opacity: .86; transition: opacity .3s; }
+.menu a:not(.agendar)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .5s cubic-bezier(.7, 0, .2, 1); }
+.menu a:hover { opacity: 1; }
+.menu a:hover::after { transform: scaleX(1); transform-origin: left; }
+.agendar { opacity: 1 !important; padding: 9px 18px; border-radius: 99px; border: 1px solid currentColor; font-weight: 600; transition: background .4s, color .4s, border-color .4s; }
+.agendar:hover { background: var(--branco); color: var(--tinta); border-color: var(--branco); }
+.topo.claro .agendar:hover { background: var(--tinta); color: var(--pedra); border-color: var(--tinta); }
+
+/* ================= Abertura: carrega e abre uma fresta ================= */
+.abertura { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
+.abertura .metade { position: absolute; left: 0; right: 0; height: 50.2%; background: var(--pedra); }
+.abertura .cima { top: 0; } .abertura .baixo { bottom: 0; }
+.abertura .miolo { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; color: var(--tinta); }
+.abertura .nome { font-size: clamp(40px, 5.6vw, 84px); }
+.abertura .linha { width: min(300px, 64vw); height: 1px; background: rgba(23,20,15,.14); margin: 30px auto 0; overflow: hidden; }
+.abertura .linha b { display: block; height: 100%; width: 100%; background: var(--tinta); transform: scaleX(0); transform-origin: left; }
+.abertura .conta { margin-top: 14px; display: flex; justify-content: space-between; width: min(300px, 64vw); margin-inline: auto; font-size: 12px; color: var(--tinta-2); }
+
+/* ================= Cenas presas na tela (sequência de imagens) ================= */
+.cena { position: relative; }
+.cena .palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #cfc8bc; }
+.cena canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#volta { z-index: 1; }
+#passeio { z-index: 2; margin-top: -200vh; }
+#passeio .palco { background: transparent; }
+.sombra { position: absolute; inset: 0; background: #0d0b08; opacity: 0; pointer-events: none; }
+.veu { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(14,12,9,.38) 0%, rgba(14,12,9,.12) 34%, rgba(14,12,9,0) 54%),
+              linear-gradient(0deg, rgba(14,12,9,.4) 0%, rgba(14,12,9,0) 34%); }
+.sobre-foto { color: var(--branco); }
+.legenda { position: absolute; left: var(--margem); bottom: clamp(64px, 12vh, 132px); max-width: min(720px, 86vw); opacity: 0; visibility: hidden; isolation: isolate; }
+.legenda::before { content: ""; position: absolute; z-index: -1; inset: -38% -34% -46% -30%; background: radial-gradient(closest-side, rgba(14,12,9,.46), rgba(14,12,9,.26) 55%, rgba(14,12,9,0)); pointer-events: none; }   /* sombra macia atrás do texto: a letra clara aparece mesmo na sala clara */
+.legenda h2, .legenda p { text-shadow: 0 0 36px rgba(14,12,9,.4), 0 1px 2px rgba(14,12,9,.28); }
+.legenda .rotulo { margin-bottom: 18px; }
+.legenda h2 { font-size: clamp(46px, 6.2vw, 98px); }
+.legenda p { margin-top: 20px; font-size: clamp(16px, 1.25vw, 19px); color: var(--branco-2); max-width: 31em; }
+
+/* primeira tela: nome grande atrás da casa (canvas) e a faixa de baixo */
+#volta canvas.titulo { pointer-events: none; }
+.base-hero { position: absolute; left: var(--margem); right: var(--margem); bottom: clamp(30px, 5vh, 54px); display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; font-size: 14px; color: var(--branco); opacity: 0; }
+.base-hero .frase .rotulo { margin-bottom: 16px; text-shadow: 0 0 18px rgba(14,12,9,.6), 0 1px 2px rgba(14,12,9,.4); }   /* a hora e o lugar, em âmbar com o tracinho, como nos outros títulos */
+.base-hero .frase p { font-size: clamp(27px, 2.35vw, 40px); font-weight: 300; line-height: 1.08; color: var(--branco); text-shadow: 0 0 30px rgba(14,12,9,.45), 0 1px 2px rgba(14,12,9,.3); }
+.graus { text-align: right; }
+.graus .serif { display: block; font-size: clamp(44px, 4.6vw, 70px); }
+.graus small { color: var(--branco-2); }
+.dica i { display: inline-block; width: 1px; height: 30px; margin: 0 0 -9px 12px; background: linear-gradient(var(--branco), transparent); animation: desce 2s ease-in-out infinite; transform-origin: top; }
+@keyframes desce { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* passeio: a porta (recorte) e o índice de capítulos */
+#passeio .palco { clip-path: inset(0 0 0 0); }
+.moldura { position: absolute; pointer-events: none; border: 1px solid rgba(255, 226, 180, .75); box-shadow: 0 0 60px rgba(255, 200, 130, .35); opacity: 0; }
+.capitulos { position: absolute; right: var(--margem); top: 50%; transform: translateY(-50%); list-style: none; display: grid; gap: 14px; font-size: 13px; color: var(--branco-2); }
+.capitulos li { display: flex; align-items: center; justify-content: flex-end; gap: 12px; transition: color .5s; }
+.capitulos li span { opacity: 0; transform: translateX(8px); transition: opacity .5s, transform .5s; }
+.capitulos li::after { content: ""; width: 20px; height: 1px; background: currentColor; transition: width .6s cubic-bezier(.7, 0, .2, 1), background .5s; }
+.capitulos li.ativo { color: var(--branco); }
+.capitulos li.ativo span { opacity: 1; transform: none; }
+.capitulos li.ativo::after { width: 54px; background: var(--sol); }
+.progresso { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--sol); transform: scaleX(0); transform-origin: left; opacity: .9; }
+
+/* ================= Ficha: a casa em tela cheia, sobe por cima do passeio ================= */
+.ficha { position: relative; z-index: 4; margin-top: -100vh; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: 60px; padding: clamp(120px, 17vh, 180px) var(--margem) clamp(40px, 6vh, 64px); overflow: hidden; color: var(--branco); background: #2b2722; }
+.ficha .foto { position: absolute; inset: 0; }
+.ficha .foto img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); }
+.ficha .foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,12,9,.38) 0%, rgba(14,12,9,.08) 38%, rgba(14,12,9,0) 58%), linear-gradient(0deg, rgba(14,12,9,.52) 0%, rgba(14,12,9,0) 38%), linear-gradient(180deg, rgba(14,12,9,.16) 0%, rgba(14,12,9,0) 18%); }   /* véu leve: a foto de tarde aparece clara */
+.ficha .cabeca { position: relative; max-width: 600px; text-shadow: 0 0 28px rgba(14,12,9,.45), 0 1px 2px rgba(14,12,9,.3); }
+.ficha h2 { margin-top: 24px; font-size: clamp(48px, 5.4vw, 88px); }
+.ficha .intro { margin-top: 22px; color: var(--branco-2); font-size: clamp(16px, 1.2vw, 19px); max-width: 30em; }
+.dados { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid rgba(255,255,255,.3); }
+.dados div { padding: 26px 22px 0 0; }
+.dados div + div { padding-left: 24px; border-left: 1px solid rgba(255,255,255,.14); }
+.dados strong { display: block; font-family: var(--serif); font-weight: 300; font-size: clamp(42px, 4.2vw, 68px); line-height: 1; white-space: nowrap; }
+.dados strong .num { font-size: 1em; }
+.dados strong small { font-family: "Mona Sans", sans-serif; font-size: .28em; font-weight: 400; margin-left: 6px; }
+.dados > div > span { display: block; margin-top: 12px; font-size: 13px; color: var(--branco-2); text-shadow: 0 0 14px rgba(14,12,9,.75), 0 1px 2px rgba(14,12,9,.5); }
+.dados, .tem-na-casa { text-shadow: 0 0 22px rgba(14,12,9,.55), 0 1px 2px rgba(14,12,9,.4); }   /* lê bem mesmo sobre a parte clara da foto */
+/* a lista do que tem na casa, embaixo dos números: pequena, com um ponto âmbar antes de cada item */
+.tem-na-casa { position: relative; display: flex; flex-wrap: wrap; gap: 10px 26px; margin: -34px 0 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--branco-2); }
+.tem-na-casa li { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+.tem-na-casa li::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--sol); flex: none; }
+
+/* ================= Parte clara: detalhes e localização ================= */
+.claro-bloco { position: relative; z-index: 4; background: var(--pedra); }
+.detalhes { padding: clamp(110px, 16vh, 170px) var(--margem) clamp(70px, 10vh, 110px); }
+.cab { display: grid; grid-template-columns: 1.2fr 1fr; align-items: end; gap: 40px; margin-bottom: clamp(40px, 7vh, 70px); }
+.cab h2 { margin-top: 24px; font-size: clamp(48px, 5.4vw, 88px); }
+.cab p { justify-self: end; max-width: 25em; color: var(--tinta-2); font-size: 16px; }
+.paineis { display: flex; gap: 10px; height: min(76vh, 720px); }
+.painel { position: relative; flex: 1; min-width: 0; overflow: hidden; border-radius: 3px; cursor: pointer; outline: none; color: var(--branco); background: #cfc6b8; transition: flex 1.1s cubic-bezier(.7, 0, .2, 1); }
+.painel.ativo { flex: 4.6; }
+.painel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); filter: saturate(.55) brightness(.82); transition: transform 1.8s cubic-bezier(.2, .7, .2, 1), filter 1.1s; }
+.painel.ativo img { transform: scale(1); filter: none; }
+.painel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(14,12,9,.62) 0%, rgba(14,12,9,0) 42%); }
+.painel:focus-visible { box-shadow: inset 0 0 0 2px var(--sol); }
+.painel .n { position: absolute; z-index: 1; top: 22px; left: 22px; font-size: 13px; color: var(--branco-2); }
+.painel.ativo .n { color: var(--sol); }
+.painel .vertical { position: absolute; z-index: 1; left: 20px; bottom: 26px; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 15px; white-space: nowrap; transition: opacity .35s; }
+.painel.ativo .vertical { opacity: 0; }
+.painel .texto { position: absolute; z-index: 1; left: clamp(22px, 2.4vw, 38px); right: 22px; bottom: clamp(24px, 3vw, 38px); max-width: 460px; opacity: 0; transform: translateY(18px); transition: opacity .4s, transform .4s; }
+.painel.ativo .texto { opacity: 1; transform: none; transition: opacity .7s .5s, transform 1s .5s cubic-bezier(.2, .7, .2, 1); }
+.painel h3 { font-size: clamp(34px, 3vw, 50px); }
+.painel p { margin-top: 10px; color: var(--branco-2); font-size: 15px; }
+.painel .tempo { position: absolute; z-index: 1; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--sol); transform: scaleX(0); transform-origin: left; }
+
+.local { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(40px, 6vw, 110px); align-items: center; padding: clamp(60px, 10vh, 110px) var(--margem) clamp(110px, 16vh, 170px); border-top: 1px solid var(--areia); margin: 0 var(--margem); padding-inline: 0; }
+.local h2 { margin-top: 24px; font-size: clamp(46px, 5vw, 82px); }
+.local .intro { margin-top: 22px; color: var(--tinta-2); max-width: 28em; }
+.distancias { margin-top: 40px; list-style: none; border-top: 1px solid var(--areia); }
+.distancias li { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--areia); font-size: 15px; }
+.distancias b { font-family: var(--serif); font-weight: 300; font-size: 30px; line-height: 1; white-space: nowrap; }
+.distancias b small { font-family: "Mona Sans", sans-serif; font-size: 13px; color: var(--tinta-2); margin-left: 4px; }
+.mapa { width: 100%; height: auto; overflow: visible; }
+.mapa text { font-family: "Mona Sans", sans-serif; font-size: 13px; fill: var(--tinta-2); }
+.mapa .casa-txt { fill: var(--tinta); font-weight: 600; }
+.mapa .pulso { transform-origin: center; transform-box: fill-box; animation: pulso 2.6s ease-out infinite; }
+@keyframes pulso { 0% { transform: scale(.4); opacity: .7; } 100% { transform: scale(2.6); opacity: 0; } }
+.nota { margin-top: 14px; font-size: 12px; color: var(--tinta-2); }
+
+/* ================= Última tela: visita =================
+   A casa fica à esquerda, inteira; o convite e o cartão do formulário ficam à direita, sobre a paisagem. */
+.visita { position: relative; z-index: 4; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; padding: clamp(80px, 12vh, 130px) var(--margem) clamp(44px, 7vh, 76px); overflow: hidden; background: var(--tinta); color: var(--branco); }
+.visita .fundo { position: absolute; inset: 0; }
+.visita .fundo img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; transform: scale(1.08); }
+.visita .fundo::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(270deg, rgba(14,12,9,.74) 0%, rgba(14,12,9,.5) 34%, rgba(14,12,9,.08) 62%, rgba(14,12,9,0) 78%),
+              linear-gradient(0deg, rgba(14,12,9,.36) 0%, rgba(14,12,9,0) 28%); }
+.visita .caixa { position: relative; margin-left: auto; width: min(560px, 100%); }
+.visita h2 { margin-top: 16px; font-size: clamp(44px, 4.3vw, 76px); }
+.visita .caixa > p { margin-top: 16px; color: var(--branco-2); font-size: clamp(16px, 1.15vw, 18px); max-width: 30em; }
+/* o cartão: vidro escuro e fosco, com bordas finas */
+.cartao { margin-top: 28px; padding: clamp(24px, 2.4vw, 34px); display: grid; gap: 20px; background: rgba(18, 15, 11, .4); border: 1px solid rgba(255,255,255,.14); border-radius: 6px; backdrop-filter: blur(18px) saturate(1.15); -webkit-backdrop-filter: blur(18px) saturate(1.15); box-shadow: 0 30px 80px rgba(0,0,0,.28); }
+.campo { display: grid; gap: 6px; }
+.campo > span, .grupo > span { font-size: 12.5px; color: var(--branco-2); }
+.campo input { background: transparent; border: 0; border-bottom: 1px solid rgba(255,255,255,.3); border-radius: 0; padding: 8px 0 12px; font-size: 18px; color: var(--branco); outline: none; transition: border-color .3s; }
+.campo input::placeholder { color: rgba(251,248,242,.38); }
+.campo input:focus { border-color: var(--sol); }
+.grupo { display: grid; gap: 10px; }
+/* manhã ou tarde: um botão duplo, a luz clara desliza para a escolha */
+.turno { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 99px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); }
+.turno label { position: relative; z-index: 1; cursor: pointer; }
+.turno input { position: absolute; opacity: 0; pointer-events: none; }
+.turno span { display: block; text-align: center; padding: 11px; border-radius: 99px; font-size: 15px; color: var(--branco-2); transition: color .45s; }
+.turno input:checked + span { color: var(--tinta); }
+.turno input:focus-visible + span { outline: 2px solid var(--sol); outline-offset: 2px; }
+.turno .marcador { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 99px; background: var(--branco); transition: transform .55s cubic-bezier(.7, 0, .2, 1); }
+.turno:has(label:nth-of-type(2) input:checked) .marcador { transform: translateX(100%); }
+.enviar { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; background: var(--sol); color: var(--tinta); border: 0; border-radius: 99px; padding: 17px 28px; font-weight: 600; font-size: 16px; cursor: pointer; transition: transform .3s, box-shadow .3s, background .3s; }
+.enviar:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(241,189,115,.28); background: #f6c886; }
+.enviar svg { width: 16px; transition: transform .3s; }
+.enviar:hover svg { transform: translateX(4px); }
+.nota { margin-top: -8px; text-align: center; font-size: 13px; color: var(--branco-2); }
+
+/* ================= Rodapé: o nome em tamanho de parede ================= */
+.rodape { position: relative; z-index: 4; background: var(--pedra); padding: clamp(60px, 10vh, 110px) var(--margem) 0; overflow: hidden; }   /* sem espaço embaixo: a página termina nas copas */
+.rodape .gigante { font-size: calc((100vw - 2 * var(--margem)) / 7.52); line-height: .9; margin-left: -.03em; white-space: nowrap; }   /* o nome inteiro ocupa a largura da página */
+/* o fim: o nome atrás das caraibeiras recortadas (imagem com fundo transparente, de ponta a ponta) */
+.jardim-final { position: relative; margin: clamp(56px, 12vh, 140px) calc(-1 * var(--margem)) 0; }
+.jardim-final .gigante { position: relative; z-index: 0; padding: 0 var(--margem); font-size: calc((100vw - 2 * var(--margem)) / 7.64); margin-left: 0; left: -.04em; text-align: center; }   /* o nome no meio da tela: o R entra um pouco e o último a fica onde estava */
+/* as copas das caraibeiras sobem por cima do pé das letras (--sobe-jardim) e são cortadas pela borda de baixo da tela */
+.jardim-final .jardim { position: relative; z-index: 1; display: block; width: 100%; max-width: none; height: auto; margin-top: calc(-1 * var(--sobe-jardim, 5.6vw)); pointer-events: none; }
+@media (max-width: 700px) {   /* no celular as copas ficam maiores: as árvores das pontas saem da tela */
+  .jardim-final .jardim { width: 180%; margin-left: -40%; --sobe-jardim: 7.8vw; }
+}
+.rodape .linha { padding-bottom: 22px; border-bottom: 1px solid var(--areia); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px 30px; font-size: 13px; color: var(--tinta-2); }
+.rodape a { color: var(--tinta); }
+.rodape a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* corte entre telas (links do menu): fecha, pula e abre. Nunca rola a página de volta. */
+.fio-janela { position: fixed; top: 0; left: 0; z-index: 20; pointer-events: none; border: 1px solid rgba(255, 226, 180, .75); box-shadow: 0 0 60px rgba(255, 200, 130, .35), inset 0 0 40px rgba(255, 200, 130, .12); opacity: 0; }   /* fio de luz em volta da janela entre as cenas */
+.corte { position: fixed; inset: 0; z-index: 50; background: var(--pedra); opacity: 0; pointer-events: none; }
+
+/* ================= Celular ================= */
+@media (max-width: 860px) {
+  .menu a:not(.agendar) { display: none; }
+  .veu { background: linear-gradient(0deg, rgba(14,12,9,.58) 0%, rgba(14,12,9,.18) 44%, rgba(14,12,9,0) 66%); }
+  .legenda { bottom: 120px; }
+  .base-hero { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .graus { text-align: left; display: flex; align-items: baseline; gap: 12px; }
+  .capitulos { top: 92px; transform: none; }
+  .capitulos li { display: none; }
+  .capitulos li.ativo { display: flex; }
+  .dados { grid-template-columns: 1fr 1fr; }
+  .ficha .foto::after { background: linear-gradient(0deg, rgba(14,12,9,.8) 0%, rgba(14,12,9,.58) 58%, rgba(14,12,9,.2) 82%, rgba(14,12,9,.34) 100%); }   /* no celular o texto ocupa a tela quase toda */
+  .tem-na-casa { margin-top: -30px; gap: 8px 18px; font-size: 13px; }
+  .tem-na-casa li { white-space: normal; }
+  .dados div, .dados div + div { padding: 18px 12px 16px 0; border-left: 0; border-bottom: 1px solid rgba(255,255,255,.14); }
+  .cab, .local { grid-template-columns: 1fr; }
+  .cab p { justify-self: start; }
+  .paineis { height: 68vh; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 calc(-1 * var(--margem)); padding: 0 var(--margem); }
+  .painel, .painel.ativo { flex: 0 0 82%; scroll-snap-align: center; }
+  .painel img { transform: none; filter: none; }
+  .painel .vertical { display: none; }
+  .painel .texto { opacity: 1; transform: none; }
+  .visita { align-items: flex-end; padding-top: 46vh; }
+  .visita .fundo img { object-position: 28% 50%; }
+  .visita .fundo::after { background: linear-gradient(0deg, rgba(14,12,9,.9) 0%, rgba(14,12,9,.74) 52%, rgba(14,12,9,.1) 80%, rgba(14,12,9,0) 100%); }
+  .visita .caixa { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .dica i, .mapa .pulso { animation: none; } }
+</style>
+</head>
+<body>
+
+<!-- Abertura: carrega as primeiras imagens e abre uma fresta -->
+<div class="abertura" aria-hidden="true">
+  <div class="metade cima"></div><div class="metade baixo"></div>
+  <div class="miolo">
+    <div class="nome serif">Residência Caraíba</div>
+    <div class="linha"><b></b></div>
+    <div class="conta"><span>Amanhecer no Vale do São Francisco</span><span class="num"><span id="porcento">0</span>%</span></div>
+  </div>
+</div>
+<div class="corte" aria-hidden="true"></div>
+<div class="fio-janela" aria-hidden="true"></div>
+
+<header class="topo">
+  <a class="marca" href="#volta" data-ir>
+    <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 20h18M4 20V9l7-5 7 5v11M9 20v-6h4v6"/></svg>
+    Vista Alta Imóveis
+  </a>
+  <nav class="menu" aria-label="Menu">
+    <a href="#volta" data-ir>A casa</a>
+    <a href="#passeio" data-ir data-depois="1">Por dentro</a>
+    <a href="#ficha" data-ir>Ficha</a>
+    <a href="#local" data-ir>Localização</a>
+    <a href="#visita" data-ir class="agendar">Agendar visita</a>
+  </nav>
+</header>
+
+<main>
+  <!-- 1. A volta: a câmera dá a volta inteira na casa, de dia -->
+  <section class="cena sobre-foto" id="volta" style="height: 740vh">
+    <div class="palco">
+      <canvas class="quadros" aria-label="A câmera dá a volta inteira na casa"></canvas>
+      <!-- o nome grande fica entre o céu e a casa: desenhado neste canvas, com a casa recortada por cima -->
+      <canvas class="titulo" aria-hidden="true"></canvas>
+      <h1 class="so-leitor">Residência Caraíba</h1>
+      <div class="veu"></div>
+      <div class="base-hero">
+        <div class="frase"><span class="rotulo">Seis da manhã · Vale do São Francisco</span><p class="serif">Pedra, madeira e água<br>na primeira luz do dia.</p></div>
+        <div class="graus"><span class="serif num" id="graus">0°</span><small class="dica">Role para dar a volta<i></i></small></div>
+      </div>
+      <div class="legenda" data-de=".15" data-ate=".32">
+        <span class="rotulo">01 · A piscina</span>
+        <h2 class="serif">A água termina no horizonte</h2>
+        <p>Dezoito metros de borda infinita, prainha e deck de madeira, cercados por um jardim de resort.</p>
+      </div>
+      <div class="legenda" data-de=".39" data-ate=".56">
+        <span class="rotulo">02 · A arquitetura</span>
+        <h2 class="serif">Uma torre de pedra segura a casa</h2>
+        <p>Dois volumes horizontais saem da torre da escada. Embaixo, a vida social; em cima, as suítes.</p>
+      </div>
+      <div class="legenda" data-de=".63" data-ate=".8">
+        <span class="rotulo">03 · O clima</span>
+        <h2 class="serif">Sombra o dia inteiro</h2>
+        <p>Beirais largos protegem o vidro do sol do sertão, e as placas no telhado transformam o calor em energia.</p>
+      </div>
+      <div class="legenda" data-de=".87" data-ate="1.01">
+        <span class="rotulo">Continue rolando</span>
+        <h2 class="serif">Pode entrar.</h2>
+      </div>
+      <div class="sombra"></div>
+    </div>
+  </section>
+
+  <!-- 2. O passeio: a porta se abre, entra no hall, sobe o olhar na torre, passa pela sala e sai na piscina -->
+  <section class="cena sobre-foto" id="passeio" style="height: 920vh">
+    <div class="palco">
+      <canvas class="quadros" aria-label="Passeio por dentro da casa"></canvas>
+      <div class="veu"></div>
+      <div class="legenda" data-de="0" data-ate=".17">
+        <span class="rotulo">01 · A chegada</span>
+        <h2 class="serif">Uma porta de madeira com quase três metros</h2>
+        <p>Pivotante, sob a marquise. Ela gira devagar e mostra o hall de pedra.</p>
+      </div>
+      <div class="legenda" data-de=".21" data-ate=".41">
+        <span class="rotulo">02 · A torre de luz</span>
+        <h2 class="serif">A escada parece flutuar</h2>
+        <p>Degraus soltos de madeira, pendentes em cinco alturas e um rasgo de vidro de 7,6 metros que enche o hall de sol.</p>
+      </div>
+      <div class="legenda" data-de=".46" data-ate=".66">
+        <span class="rotulo">03 · Estar e jantar</span>
+        <h2 class="serif">Uma sala inteira de frente para a água</h2>
+        <p>Pé-direito de 3,3 metros, painel ripado de madeira, mesa para oito e vidro do piso ao teto.</p>
+      </div>
+      <div class="legenda" data-de=".7" data-ate=".82">
+        <span class="rotulo">04 · A sala vira varanda</span>
+        <h2 class="serif">O vidro corre e a casa se abre</h2>
+        <p>Sem degrau e sem batente: o piso de dentro continua no deck.</p>
+      </div>
+      <div class="legenda" data-de=".86" data-ate="1.01">
+        <span class="rotulo">05 · Borda infinita</span>
+        <h2 class="serif">Uma piscina de frente para o vale</h2>
+        <p>18 por 7 metros, com prainha e deck de madeira, virada para o poente.</p>
+      </div>
+      <ol class="capitulos" aria-hidden="true">
+        <li><span>A chegada</span></li><li><span>A torre de luz</span></li><li><span>Estar e jantar</span></li><li><span>A sala vira varanda</span></li><li><span>Borda infinita</span></li>
+      </ol>
+      <i class="progresso"></i>
+      <div class="sombra"></div>
+    </div>
+    <div class="moldura" aria-hidden="true"></div>
+  </section>
+
+  <!-- 3. Ficha: a casa em tela cheia (números de exemplo: trocar num site de cliente) -->
+  <section class="ficha" id="ficha">
+    <div class="foto"><img data-foto="fachada" data-larguras="2560,1920,1080" sizes="100vw" alt="A casa de frente para a piscina, de dia" loading="lazy"></div>
+    <div class="cabeca">
+      <span class="rotulo" style="color: var(--sol)">A casa em números</span>
+      <h2 class="serif">Pensada para o clima do sertão</h2>
+      <p class="intro">Beirais largos fazem sombra no vidro, a pedra guarda o frescor e o sol do vale vira energia no telhado.</p>
+    </div>
+    <div class="dados">
+      <!-- números de exemplo (área, terreno e banheiros): trocar pelos reais do imóvel -->
+      <div><strong><span class="num" data-num="870">870</span><small>m²</small></strong><span>Área construída</span></div>
+      <div><strong><span class="num" data-num="4">4</span></strong><span>Quartos, todos suítes (a master com closet)</span></div>
+      <div><strong><span class="num" data-num="6">6</span></strong><span>Banheiros: 4 nas suítes, lavabo e social</span></div>
+      <div><strong><span class="num" data-num="3">3</span></strong><span>Vagas na garagem coberta</span></div>
+      <div><strong><span class="num" data-num="8500">8.500</span><small>m²</small></strong><span>Terreno com paisagismo</span></div>
+    </div>
+    <ul class="tem-na-casa" aria-label="O que tem na casa">
+      <li>Sala de estar</li><li>Sala de jantar para 8</li><li>Cozinha gourmet com ilha</li><li>Varanda gourmet</li>
+      <li>Suíte de hóspedes</li><li>Área de serviço</li><li>Piscina de borda infinita 18 × 7 m com prainha</li>
+      <li>Deck com solário</li><li>Terraço</li><li>Escada de degraus flutuantes</li><li>Energia solar</li><li>Jardim de resort</li>
+    </ul>
+  </section>
+
+  <div class="claro-bloco">
+    <!-- 4. Detalhes: painéis com foto que se abrem -->
+    <section class="detalhes" id="detalhes">
+      <div class="cab">
+        <div><span class="rotulo">Detalhes</span><h2 class="serif">O que faz esta casa</h2></div>
+        <p>Cada material foi escolhido para durar no calor do sertão e ficar mais bonito com o tempo.</p>
+      </div>
+      <div class="paineis">
+        <div class="painel ativo" tabindex="0"><img data-foto="detalhe-1" data-larguras="1800,1100" sizes="(max-width: 860px) 82vw, 55vw" alt="Porta pivotante de madeira se abrindo para o hall" loading="lazy"><span class="n num">01</span><span class="vertical">Porta pivotante</span>
+          <div class="texto"><h3 class="serif">Porta pivotante</h3><p>Madeira maciça com 2,9 m de altura, que gira sobre um único eixo.</p></div><i class="tempo"></i></div>
+        <div class="painel" tabindex="0"><img data-foto="detalhe-2" data-larguras="1800,1100" sizes="(max-width: 860px) 82vw, 55vw" alt="Pendentes de vidro leitoso na torre da escada" loading="lazy"><span class="n num">02</span><span class="vertical">Torre de luz</span>
+          <div class="texto"><h3 class="serif">Torre de luz</h3><p>Escada solta de madeira e cinco pendentes sob um rasgo de vidro de 7,6 m.</p></div><i class="tempo"></i></div>
+        <div class="painel" tabindex="0"><img data-foto="detalhe-3" data-larguras="1800,1100" sizes="(max-width: 860px) 82vw, 55vw" alt="Sala de jantar com painel ripado e vista para o jardim" loading="lazy"><span class="n num">03</span><span class="vertical">Estar e jantar</span>
+          <div class="texto"><h3 class="serif">Estar e jantar</h3><p>Painel ripado, mesa para oito e vidro do piso ao teto que corre por inteiro.</p></div><i class="tempo"></i></div>
+        <div class="painel" tabindex="0"><img data-foto="detalhe-4" data-larguras="1800,1100" sizes="(max-width: 860px) 82vw, 55vw" alt="Piscina de borda infinita com deck de madeira" loading="lazy"><span class="n num">04</span><span class="vertical">Borda infinita</span>
+          <div class="texto"><h3 class="serif">Borda infinita</h3><p>Prainha, deck de madeira e espreguiçadeiras de frente para o vale.</p></div><i class="tempo"></i></div>
+        <div class="painel" tabindex="0"><img data-foto="detalhe-5" data-larguras="1800,1100" sizes="(max-width: 860px) 82vw, 55vw" alt="Jardim com palmeiras e caminho de pedra" loading="lazy"><span class="n num">05</span><span class="vertical">Jardim tropical</span>
+          <div class="texto"><h3 class="serif">Jardim tropical</h3><p>Carnaúbas, coqueiros e caraibeiras, com caminhos de pedra entre os canteiros floridos.</p></div><i class="tempo"></i></div>
+      </div>
+    </section>
+
+    <!-- 5. Localização (distâncias de exemplo: trocar num site de cliente) -->
+    <section class="local" id="local">
+      <div>
+        <span class="rotulo">Localização</span>
+        <h2 class="serif">No meio do vale, perto de tudo</h2>
+        <p class="intro">Um terreno de 8.500 m² perto do São Francisco, com a cidade, o aeroporto e as vinícolas do vale a poucos minutos.</p>
+        <ul class="distancias">
+          <li>Orla do rio São Francisco<b class="num">8<small>min</small></b></li>
+          <li>Centro da cidade<b class="num">15<small>min</small></b></li>
+          <li>Aeroporto<b class="num">20<small>min</small></b></li>
+          <li>Vinícolas do vale<b class="num">40<small>min</small></b></li>
+        </ul>
+      </div>
+      <div>
+        <svg class="mapa" viewBox="0 0 640 520" role="img" aria-label="Mapa ilustrativo: a casa fica perto do rio São Francisco, entre a cidade e as vinícolas">
+          <!-- rio: faixa larga clara e um fio no meio -->
+          <path class="rio" d="M-20 150 C 70 120, 120 210, 210 200 S 350 100, 430 170 S 540 330, 660 300" fill="none" stroke="#c9dde0" stroke-width="22" stroke-linecap="round"/>
+          <path class="rio-fio" d="M-20 150 C 70 120, 120 210, 210 200 S 350 100, 430 170 S 540 330, 660 300" fill="none" stroke="#7fa9b0" stroke-width="1.2"/>
+          <!-- estradas -->
+          <path class="estrada" d="M120 520 C 150 420, 200 360, 300 330 S 470 300, 560 520" fill="none" stroke="#b9ad99" stroke-width="1.2" stroke-dasharray="5 6"/>
+          <path class="estrada" d="M350 318 C 350 304, 350 290, 350 278" fill="none" stroke="#b9ad99" stroke-width="1.2" stroke-dasharray="5 6"/>
+          <!-- lugares -->
+          <g class="lugar"><circle cx="150" cy="300" r="4" fill="#17140f"/><text x="164" y="305">Centro</text></g>
+          <g class="lugar"><circle cx="470" cy="420" r="4" fill="#17140f"/><text x="484" y="425">Aeroporto</text></g>
+          <g class="lugar"><circle cx="560" cy="200" r="4" fill="#17140f"/><text x="574" y="205">Vinícolas</text></g>
+          <text x="40" y="112" style="font-style: italic">rio São Francisco</text>
+          <!-- a casa (um pouco mais perto do aeroporto) -->
+          <g class="lugar casa"><circle class="pulso" cx="350" cy="268" r="10" fill="#8a5a22"/><circle cx="350" cy="268" r="6" fill="#8a5a22"/><text class="casa-txt" x="368" y="273">Residência Caraíba</text></g>
+        </svg>
+        <p class="nota">Mapa ilustrativo.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- 6. Última tela: agendar a visita -->
+  <section class="visita" id="visita">
+    <div class="fundo"><img data-foto="visita" data-larguras="2560,1920,1080" sizes="100vw" alt="A casa vista do alto, com a piscina e o vale ao fundo" loading="lazy"></div>
+    <div class="caixa">
+      <span class="rotulo" style="color: var(--sol)">Visita privativa</span>
+      <h2 class="serif">Venha ver de perto</h2>
+      <p>A casa abre só para você, no dia que preferir. Venha cedo, quando o sol entra pela sala, com um corretor que conhece cada detalhe.</p>
+      <form id="form-visita" class="cartao">
+        <label class="campo"><span>Seu nome</span><input type="text" name="nome" required autocomplete="name" placeholder="Como podemos chamar você?"></label>
+        <label class="campo"><span>Seu WhatsApp</span><input type="tel" name="fone" autocomplete="tel" placeholder="(87) 9 0000-0000"></label>
+        <div class="grupo">
+          <span id="rot-turno">Melhor horário</span>
+          <div class="turno" role="radiogroup" aria-labelledby="rot-turno">
+            <label><input type="radio" name="turno" value="de manhã" checked><span>De manhã</span></label>
+            <label><input type="radio" name="turno" value="à tarde"><span>À tarde</span></label>
+            <i class="marcador" aria-hidden="true"></i>
+          </div>
+        </div>
+        <button class="enviar" type="submit">Agendar visita <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button>
+        <p class="nota">Resposta no mesmo dia, pelo WhatsApp. Sem compromisso.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape" id="rodape">
+  <!-- a página termina nas copas das caraibeiras (o ipê-amarelo do sertão), e o nome sobe de trás delas -->
+  <div class="linha">
+    <span>Vista Alta Imóveis · CRECI 0000-J</span>
+    <span>Imagens ilustrativas do projeto.</span>
+    <a href="#volta" data-ir>Voltar ao começo</a>
+  </div>
+  <div class="jardim-final">
+    <div class="gigante serif" aria-hidden="true">Residência Caraíba</div>
+    <img class="jardim" src="fotos/jardim-1200.webp" srcset="fotos/jardim-1200.webp 1200w, fotos/jardim-2400.webp 2400w" sizes="(max-width: 700px) 180vw, 100vw" alt="Copas das caraibeiras do jardim" loading="lazy">
+  </div>
+</footer>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script src="quadros/lista.js"></script>
+<script>
+/* ================= AJUSTES (mude aqui) ================= */
+const WHATSAPP = "";          // número com DDI e DDD, só dígitos (ex.: 5587999990000). Vazio = a pessoa escolhe o contato.
+const SUAVE = 0.35;           // atraso da imagem atrás da rolagem, em segundos (maior = mais macio)
+const VOLTA = { pasta: "quadros/volta", total: 240 };      // a volta de dia (um quadro sim, outro não dos 480)
+const PASSEIO = { pasta: "quadros/passeio", total: 180 };  // o passeio por dentro (um quadro sim, outro não dos 360)
+const MASCARA = { pasta: "quadros/mascara", total: 41 };   // recorte da casa no começo da volta (céu transparente)
+const TITULO = "Caraíba";     // o nome grande que nasce atrás da casa
+const COR_TITULO = "#1d1810"; // cor das letras grandes (tinta escura: lê bem no céu claro, como capa de revista)
+const PE_TITULO = .265;       // altura do pé das letras, em fração da foto (menor = o nome sobe e aparece mais acima das árvores)
+/* ======================================================= */
+
+gsap.registerPlugin(ScrollTrigger);
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";   // ao recarregar, o site começa pela abertura (e carrega primeiro as imagens dela)
+scrollTo(0, 0);
+gsap.ticker.lagSmoothing(0);   // as animações terminam no tempo certo mesmo se o computador engasgar
+const reduzido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let aberta = false;
+
+/* ---------- Rolagem macia (Lenis) ligada ao ScrollTrigger ---------- */
+const lenis = reduzido ? null : new Lenis({ lerp: .09, wheelMultiplier: .85, virtualScroll: e => travaRoda(e) });
+if (lenis) { lenis.on("scroll", ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); lenis.stop(); }
+history.scrollRestoration = "manual"; scrollTo(0, 0);
+
+/* ---------- Tamanho das imagens: o menor que ainda fica nítido nesta tela ---------- */
+const dpr = Math.min(devicePixelRatio || 1, 2);
+const largNecessaria = Math.max(innerWidth, innerHeight * 16 / 9) * dpr;   // a foto cobre a tela inteira
+const TAMANHOS = [2560, 1920, 1080];
+const tam = largNecessaria > 2100 ? 2560 : largNecessaria > 1250 ? 1920 : 1080;
+const opcoes = TAMANHOS.filter(t => t <= tam);    // se faltar a maior, tenta a próxima
+const nome = (pasta, t, i) => `${pasta}/${t}/${String(i + 1).padStart(4, "0")}.webp`;
+// lista das imagens que já existem (quadros/lista.js, feita pelo scripts/atualiza_site.py): só pede o que existe
+const LISTA = window.QUADROS || null, conjuntos = {};
+function tem(seq, t, i) {
+  if (!LISTA) return true;
+  const k = seq + "/" + t; if (!conjuntos[k]) conjuntos[k] = new Set((LISTA[seq] || {})[t] || []);
+  return conjuntos[k].has(i);
+}
+// caminhos possíveis para o quadro i, do mais nítido para o mais leve
+function caminhos(pasta, i, reserva = true) {
+  const seq = pasta.split("/").pop();
+  const l = opcoes.filter(t => tem(seq, String(t), i)).map(t => nome(pasta, t, i));
+  if (reserva && tem(seq, "reserva", i) && (!LISTA || (LISTA[seq] || {}).reserva)) l.push(nome(pasta + "/reserva", 1280, i));
+  return l;
+}
+
+/* ---------- Sequência de imagens desenhada num canvas ----------
+   Cada quadro chega como arquivo e é aberto ANTES de aparecer, em segundo plano e já no tamanho da tela
+   (ImageBitmap). Assim a troca de quadro custa 1 ou 2 ms e a câmera anda lisa, como vídeo de drone.
+   (Antes, cada quadro novo era aberto na hora de desenhar, uns 55 ms, e a imagem engasgava.)
+   Ficam abertos só os quadros perto de onde a pessoa está, mais à frente, no sentido em que ela rola.
+   A tela mostra sempre UM quadro inteiro, nunca dois misturados: com a câmera andando, a mistura vira foto dupla. */
+const toque = matchMedia("(hover: none)").matches, semFetch = location.protocol === "file:";
+const JANELA = toque ? { frente: 16, atras: 6, juntos: 2 } : { frente: 26, atras: 8, juntos: 3 };   // quadros abertos à frente / atrás; quantos abre ao mesmo tempo
+function criaSequencia(canvas, seq) {
+  const ctx = canvas.getContext("2d");
+  const blobs = new Array(seq.total), medidas = new Array(seq.total), prontas = new Array(seq.total).fill(false), pedidos = new Array(seq.total).fill(false);
+  const abertos = new Map(), abrindo = new Set();
+  let atual = 0, sentido = 1, pedido = false, feitos = 0, geracao = 0, usado = 0, mostrado = -1;
+  function carrega(i) {
+    return new Promise(fim => {
+      const ok = () => { feitos++; seq.aoAvancar && seq.aoAvancar(feitos / seq.total); fim(); };
+      if (pedidos[i]) return fim(); pedidos[i] = true;
+      const lista = caminhos(seq.pasta, i);
+      const guarda = (b, n) => {
+        const t = +lista[n].split("/").slice(-2)[0];                       // largura do arquivo (nome da pasta); as fotos são 16:9
+        blobs[i] = b; medidas[i] = [t, Math.round(t * 9 / 16)]; prontas[i] = true; ok();
+        if (Math.abs(i - atual) <= JANELA.frente) prepara();
+      };
+      const porImagem = n => { const im = new Image(); im.onload = () => guarda(im, n); im.onerror = () => tenta(n + 1); im.src = lista[n]; };
+      const tenta = n => {
+        if (n >= lista.length) return ok();                                // ainda não renderizada
+        if (semFetch) return porImagem(n);                                 // site aberto direto do arquivo: vai pelo jeito antigo
+        fetch(lista[n]).then(r => r.ok ? r.blob() : Promise.reject(404)).then(b => guarda(b, n))
+          .catch(e => e === 404 ? tenta(n + 1) : porImagem(n));          // falta este tamanho: tenta o próximo
+      };
+      tenta(0);
+    });
+  }
+  // qual quadro baixar agora: primeiro os que estão perto de onde a pessoa está (mais à frente que atrás),
+  // depois a cena toda, de 8 em 8, de 4 em 4... até preencher tudo
+  const ordemFina = []; { const v = new Set(); for (const p of [8, 4, 2, 1]) for (let i = 0; i < seq.total; i += p) if (!v.has(i)) { v.add(i); ordemFina.push(i); } }
+  let cursor = 0;
+  function proximo(soPerto) {
+    const c = Math.round(atual);
+    for (let d = 0; d <= 24; d++) for (const i of d <= 6 ? [c + d, c - d] : [c + d]) if (i >= 0 && i < seq.total && !pedidos[i]) return i;
+    if (soPerto) return -1;
+    while (cursor < ordemFina.length && pedidos[ordemFina[cursor]]) cursor++;
+    return cursor < ordemFina.length ? ordemFina[cursor] : -1;
+  }
+  // onde a foto fica para cobrir a tela inteira (em pixels do canvas)
+  function lugar(m) {
+    const cw = canvas.width, ch = canvas.height, e = Math.max(cw / m[0], ch / m[1]);
+    const w = m[0] * e, h = m[1] * e;
+    return { x: (cw - w) / 2, y: (ch - h) / 2, w, h, e };
+  }
+  // abre o quadro i em segundo plano, já recortado e no tamanho exato do canvas
+  function abre(i) {
+    abrindo.add(i); const ger = geracao, g = lugar(medidas[i]);
+    const sx = Math.round(-g.x / g.e), sy = Math.round(-g.y / g.e), sw = Math.round(canvas.width / g.e), sh = Math.round(canvas.height / g.e);
+    createImageBitmap(blobs[i], sx, sy, sw, sh, { resizeWidth: canvas.width, resizeHeight: canvas.height, resizeQuality: "high" }).then(b => {
+      abrindo.delete(i);
+      if (ger !== geracao) { b.close(); return; }                          // a tela mudou de tamanho no meio: esse não serve mais
+      abertos.set(i, b);
+      if (Math.abs(i - atual) < 2 || mostrado < 0) redesenha();
+      fecha(); prepara();
+    }, () => { abrindo.delete(i); });
+  }
+  // abre os quadros perto de onde a pessoa está, do mais perto para o mais longe
+  function prepara() {
+    if (canvas.width < 2 || canvas.height < 2) return;
+    const c = Math.round(atual), s = sentido;
+    for (let d = 0; d <= JANELA.frente; d++)
+      for (const i of d <= JANELA.atras ? [c + s * d, c - s * d] : [c + s * d]) {
+        if (abrindo.size >= JANELA.juntos) return;
+        if (i >= 0 && i < seq.total && prontas[i] && !abertos.has(i) && !abrindo.has(i)) abre(i);
+      }
+  }
+  // fecha os que ficaram longe (cena fora da tela guarda só os vizinhos)
+  function fecha(limite = JANELA.frente + 6) {
+    for (const [i, b] of abertos) if (Math.abs(i - atual) > limite) { b.close(); abertos.delete(i); }
+  }
+  setInterval(() => { if (performance.now() - usado > 2500) fecha(3); }, 1000);
+  function redesenha() { if (pedido) return; pedido = true; requestAnimationFrame(() => { pedido = false; desenha(atual); }); }
+  function ajusta() {
+    const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
+    if (w === canvas.width && h === canvas.height) return;
+    const velho = abertos.get(mostrado);
+    canvas.width = w; canvas.height = h; geracao++;
+    if (velho && w && h) ctx.drawImage(velho, 0, 0, w, h);                 // enquanto os quadros reabrem no tamanho novo, estica o último
+    for (const b of abertos.values()) b.close(); abertos.clear(); mostrado = -1; prepara();
+  }
+  // A posição pode cair entre dois quadros (ex.: 12,4): mostra o mais perto que já está aberto.
+  function desenha(pos) {
+    if (pos !== atual) sentido = pos > atual ? 1 : -1;
+    atual = pos; usado = performance.now();
+    const c = Math.round(pos); let k = -1;
+    for (let d = 0; d <= 10 && k < 0; d++) { if (abertos.has(c - sentido * d)) k = c - sentido * d; else if (abertos.has(c + sentido * d)) k = c + sentido * d; }
+    prepara();
+    if (k < 0) return;                                                      // nada aberto ainda: fica o que já está na tela
+    const b = abertos.get(k);
+    if (k !== mostrado) { ctx.drawImage(b, 0, 0); mostrado = k; }
+    seq.aoDesenhar && seq.aoDesenhar({ a: b, r: [0, 0, canvas.width, canvas.height], mistura: 0, k, pos, g: lugar(medidas[k]) });
+  }
+  // para o gravador de vídeo: a tela já mostra o quadro certo?
+  const pronto = () => { const c = Math.min(seq.total - 1, Math.max(0, Math.round(atual))); return mostrado === c || !prontas[c]; };
+  addEventListener("resize", ajusta); ajusta();
+  // se a placa de vídeo reiniciar (o navegador apaga o canvas), abre tudo de novo e redesenha
+  canvas.addEventListener("contextrestored", () => { geracao++; for (const b of abertos.values()) b.close(); abertos.clear(); mostrado = -1; prepara(); });
+  const s = { desenha, carrega, proximo, pronto, total: seq.total }; sequencias.push(s); return s;
+}
+
+/* ---------- Fila de carga: até 6 imagens por vez, sempre começando pela cena onde a pessoa está ---------- */
+const sequencias = []; let carregando = 0;
+let foco = () => sequencias[0];       // trocado lá embaixo, quando as cenas já existem
+function bombeia() {
+  while (carregando < 6) {
+    const f = foco(), resto = sequencias.filter(q => q !== f);
+    let s = null, i = -1;
+    for (const [q, perto] of [[f, true], [f, false], ...resto.map(q => [q, false])]) { i = q.proximo(perto); if (i >= 0) { s = q; break; } }
+    if (!s) return;
+    carregando++; s.carrega(i).then(() => { carregando--; bombeia(); });
+  }
+}
+
+/* ---------- O nome grande que nasce atrás da casa (só no começo da volta) ----------
+   Camadas: foto do quadro > letras > a mesma foto recortada pela máscara (casa, palmeiras e horizonte).
+   Assim a casa fica na frente das letras e elas parecem subir de trás dela. */
+const tela = document.querySelector("#volta canvas.titulo"), tctx = tela.getContext("2d");
+const frente = document.createElement("canvas"), fctx = frente.getContext("2d");
+const mascaras = [], mascOk = [];
+const tit = { letras: [...TITULO].map(() => ({ sobe: 0 })), afunda: 0, ultimo: null, fonte: false };
+function carregaMascara(i) {
+  return new Promise(ok => {
+    const lista = caminhos(MASCARA.pasta, i, false); let n = 0;
+    const im = new Image(); mascaras[i] = im;
+    if (!lista.length) return ok();
+    im.onload = () => { mascOk[i] = true; ok(); }; im.onerror = () => { n++; if (n < lista.length) im.src = lista[n]; else ok(); };
+    im.src = lista[0];
+  });
+}
+// o primeiro recorte já basta para abrir; os outros vêm depois, de quatro em quatro, sem atrapalhar os quadros
+function carregaMascaras() {
+  return carregaMascara(0).then(() => {
+    let prox = 1; const segue = () => prox < MASCARA.total && carregaMascara(prox++).then(segue);
+    for (let k = 0; k < 4; k++) segue();
+  });
+}
+function ajustaTitulo() {
+  tela.width = Math.round(tela.clientWidth * dpr); tela.height = Math.round(tela.clientHeight * dpr);
+  frente.width = tela.width; frente.height = tela.height; desenhaTitulo();
+}
+function desenhaTitulo(q) {
+  if (q) tit.ultimo = q; const u = tit.ultimo;
+  tctx.clearRect(0, 0, tela.width, tela.height);
+  if (!u || !tit.fonte || tit.afunda >= 1 || tit.letras[0].sobe <= 0) return;
+  if (Math.abs(u.k - u.pos) > 1.01) return;                // só sobre o quadro certo (enquanto as imagens chegam)
+  let m = -1; for (const d of [0, -1, 1]) if (mascOk[u.k + d]) { m = u.k + d; break; }
+  if (m < 0) return;                                       // sem recorte, sem letras: elas nunca podem ficar na frente da casa
+  const { x, y, w, h } = u.g, W = tela.width;
+  // medidas da letra em 100 px
+  tctx.font = `300 100px "Cormorant Garamond"`;
+  const larg100 = tctx.measureText(TITULO).width, cap100 = tctx.measureText("C").actualBoundingBoxAscent;
+  // o pé das letras fica atrás da mata (PE_TITULO); o topo para logo abaixo do menu
+  let base = y + PE_TITULO * h; const topoMin = Math.max(y + .06 * h, (W > tela.height ? 82 : 104) * dpr);
+  let f = Math.min((base - topoMin) / (cap100 / 100), .94 * W / (larg100 / 100));
+  f = Math.max(f, 10);
+  // tela em pé: as letras ficam limitadas pela largura; sobem para perto do menu e só o pé encosta nas palmeiras
+  base = Math.min(base, topoMin + cap100 / 100 * f * 1.12);
+  tctx.font = `300 ${f}px "Cormorant Garamond"`; tctx.textBaseline = "alphabetic";
+  const cap = cap100 / 100 * f, queda = cap * 1.25;       // quanto a letra desce para sumir atrás do horizonte
+  let cx = (W - tctx.measureText(TITULO).width) / 2;
+  tctx.fillStyle = window.COR_TESTE || COR_TITULO; tctx.shadowColor = "rgba(40, 32, 20, .22)"; tctx.shadowBlur = 30 * dpr;
+  [...TITULO].forEach((ch, i) => {
+    const l = tit.letras[i], dy = (1 - l.sobe) * queda + tit.afunda * queda;
+    tctx.globalAlpha = Math.min(1, l.sobe * 2.5); tctx.fillText(ch, cx, base + dy);
+    cx += tctx.measureText(ch).width;
+  });
+  tctx.globalAlpha = 1; tctx.shadowBlur = 0;
+  // a casa por cima: a própria foto (já com a fusão dos quadros) recortada pela máscara
+  fctx.globalCompositeOperation = "source-over"; fctx.clearRect(0, 0, frente.width, frente.height);
+  fctx.globalAlpha = 1; fctx.drawImage(u.a, ...(u.r || [x, y, w, h]));   // o quadro já vem recortado no tamanho da tela
+  if (u.mistura > .003) { fctx.globalAlpha = u.mistura; fctx.drawImage(u.b, x, y, w, h); fctx.globalAlpha = 1; }
+  fctx.globalCompositeOperation = "destination-in"; fctx.drawImage(mascaras[m], x, y, w, h);
+  tctx.drawImage(frente, 0, 0);
+}
+VOLTA.aoDesenhar = q => desenhaTitulo(q);
+addEventListener("resize", ajustaTitulo);
+const fonteTitulo = document.fonts.load(`300 100px "Cormorant Garamond"`).then(() => { tit.fonte = true; ajustaTitulo(); });
+
+const volta = criaSequencia(document.querySelector("#volta canvas.quadros"), VOLTA);
+const passeio = criaSequencia(document.querySelector("#passeio canvas.quadros"), PASSEIO);
+
+/* ---------- Textos sobre as cenas: o bloco sobe devagar e sai do desfoque ---------- */
+document.querySelectorAll(".legenda").forEach(t => {
+  t._tl = gsap.timeline({ paused: true }).fromTo(t.children, { y: 36, opacity: 0, filter: "blur(8px)" },
+    { y: 0, opacity: 1, filter: "blur(0px)", duration: 1.3, ease: "power3.out", stagger: .09 });
+  t._tl.eventCallback("onReverseComplete", () => gsap.set(t, { autoAlpha: 0 }));
+  if (reduzido) t._tl.progress(1);
+  t._visivel = false;
+});
+function mostraTexto(t, p) {
+  const v = aberta && p >= +t.dataset.de && p <= +t.dataset.ate;
+  if (v === t._visivel) return; t._visivel = v;
+  if (v) { gsap.set(t, { autoAlpha: 1 }); t._tl.timeScale(1).play(); }
+  else t._tl.timeScale(2.8).reverse();
+}
+
+/* ---------- Cada cena presa na tela troca as imagens conforme a rolagem ---------- */
+function ligaCena(id, seq, inicio, fim, aoRolar) {
+  const estado = { q: 0 }, textos = [...document.querySelectorAll(`#${id} .legenda`)];
+  return ScrollTrigger.create({
+    trigger: `#${id}`, start: inicio, end: fim,
+    onUpdate: st => {
+      gsap.to(estado, { q: st.progress * (seq.total - 1), duration: reduzido ? 0 : SUAVE, ease: "power2.out", overwrite: true,
+        onUpdate: () => seq.desenha(estado.q) });
+      textos.forEach(t => mostraTexto(t, st.isActive ? st.progress : -1));   // saiu da cena (até num pulo): o texto sai antes de a próxima entrar
+      aoRolar && aoRolar(st.progress);
+    },
+    onToggle: st => textos.forEach(t => mostraTexto(t, st.isActive ? st.progress : -1))
+  });
+}
+
+// A volta termina quando falta uma tela e meia (aí a porta começa a abrir por cima)
+const graus = document.getElementById("graus"), baseHero = document.querySelector(".base-hero");
+const stVolta = ligaCena("volta", volta, "top top", "bottom 200%", p => {
+  graus.textContent = Math.round(p * 360) + "°";
+  const a = gsap.utils.clamp(0, 1, p / .1); tit.afunda = a * a; desenhaTitulo();
+  if (aberta) gsap.to(baseHero, { opacity: p < .06 ? 1 : 0, duration: .5, overwrite: true });
+});
+// O passeio começa depois que a porta abre e termina antes de a ficha subir
+const caps = [...document.querySelectorAll(".capitulos li")], limites = [0, .19, .44, .68, .84];
+const barra = document.querySelector(".progresso");
+const stPasseio = ligaCena("passeio", passeio, "top -100%", "bottom 200%", p => {
+  let k = 0; limites.forEach((l, i) => { if (p >= l) k = i; });
+  caps.forEach((c, i) => c.classList.toggle("ativo", i === k));
+  barra.style.transform = `scaleX(${p})`;
+});
+
+
+/* ---------- Nas cenas animadas a rolagem é livre, como um vídeo de drone ----------
+   A câmera anda só enquanto a pessoa rola e para exatamente onde ela parar (sempre num quadro inteiro e nítido).
+   Nada de pausas nem de puxar a página até os textos. A única ajuda: se a pessoa parar logo antes de uma seção
+   (a ficha subindo por cima da última cena, ou as seções de baixo), a página termina de chegar nela (TRAVA.ima).
+   paradas() lista os pontos dos textos: o gravador de vídeo usa. */
+// topo de um elemento na página, sem contar transform (a ficha anda enquanto a janela se abre, e a medida não pode andar junto)
+function topoReal(el) {
+  if (!("offsetTop" in el)) return el.getBoundingClientRect().top + scrollY;
+  let y = 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop; return y;
+}
+const PARADA = { espera: 240 };   // ms parado antes de ajudar a chegar na seção
+function paradas() {
+  const l = [];
+  const cenas = [[stVolta, "#volta", [0]], [stPasseio, "#passeio", []]];
+  for (const [st, id, extra] of cenas) {
+    const ps = [...extra, ...[...document.querySelectorAll(id + " .legenda")].map(t => (Math.min(1, +t.dataset.de) + Math.min(1, +t.dataset.ate)) / 2)];
+    ps.forEach(p => l.push(Math.round(st.start + (st.end - st.start) * p)));
+  }
+  l.push(Math.round(topoReal(document.querySelector(".ficha"))));   // a ficha inteira na tela
+  return l.sort((a, b) => a - b);
+}
+let esperaParada = null, deslizando = false, tocando = false;
+function vaiParada() {
+  if (!lenis || !aberta || tocando || deslizando || travado || lenis.isStopped) return;
+  if (Math.abs(lenis.velocity) > .3) return agendaParada();
+  const y = lenis.scroll, d = travas().find(t => t > y + 2);
+  if (d === undefined) return;
+  const longe = d - y;                                                    // só puxa para a frente, e só se estiver perto
+  if (longe < TRAVA.ima * innerHeight) {
+    deslizando = true;
+    lenis.scrollTo(d, { duration: Math.min(1.4, .7 + longe / innerHeight), easing: t => 1 - Math.pow(1 - t, 3), onComplete: () => { deslizando = false; } });
+  }
+}
+function agendaParada() { clearTimeout(esperaParada); esperaParada = setTimeout(vaiParada, PARADA.espera); }
+if (lenis) {
+  lenis.on("scroll", () => { if (!deslizando) agendaParada(); });
+  const solta = () => { deslizando = false; clearTimeout(esperaParada); };   // a pessoa mexeu de novo: ela manda
+  addEventListener("wheel", solta, { passive: true });
+  addEventListener("keydown", solta);
+  addEventListener("touchstart", () => { tocando = true; solta(); }, { passive: true });
+  addEventListener("touchend", () => { tocando = false; agendaParada(); }, { passive: true });
+}
+
+/* ---------- A rolagem não corre solta: assenta em cada seção ----------
+   Não é uma trava: da ficha até o fim, quando um giro da roda levaria a página além da próxima seção, ela desacelera
+   e assenta com a seção inteira na tela (a ficha, os Detalhes com título e painéis, a Localização com texto e mapa,
+   e a Visita com o cartão inteiro). O resto do embalo daquele giro é absorvido só por um instante depois de chegar
+   (TRAVA.solta, em ms) e então a roda volta a andar sozinha, mesmo que a pessoa continue girando. Subir é sempre livre.
+   Se a pessoa parar de rolar logo antes de uma seção (TRAVA.ima, em telas), a página também desliza até ela (vale no toque). */
+const TRAVA = { solta: 300, ima: .4 };
+let travado = false, travaParou = false, soltaTrava = null;
+const topoDe = topoReal, fundoDe = el => topoReal(el) + (el.offsetHeight ?? el.getBoundingClientRect().height);
+function centra(de, ate) {   // o bloco [de, ate] no meio da tela; se não couber, o começo dele fica perto do topo
+  const folga = (innerHeight - (ate - de)) / 2;
+  return Math.round(folga >= 0 ? de - folga : de - 24);
+}
+function travas() {   // onde a página para em cada seção (só caixas que não se mexem, para a medida não variar com as animações)
+  const q = s => document.querySelector(s), local = [...q("#local").children], visita = q("#visita");
+  return [
+    Math.round(topoDe(q(".ficha"))),                                                  // a ficha: a foto ocupa a tela inteira
+    centra(topoDe(q("#detalhes .cab")), fundoDe(q("#detalhes .paineis"))),            // Detalhes: título e painéis
+    centra(Math.min(...local.map(topoDe)), Math.max(...local.map(fundoDe))),          // Localização: texto e mapa
+    Math.round(fundoDe(visita) - innerHeight),                                         // Visita: o cartão inteiro, embaixo
+  ];
+}
+function armaSoltura() { clearTimeout(soltaTrava); soltaTrava = setTimeout(() => { travado = false; }, TRAVA.solta); }   // solta sempre, girando ou não
+function travaRoda(e) {   // o Lenis chama a cada giro da roda; devolver false = ignorar esse giro
+  if (!e.event.type.includes("wheel") || !aberta) return true;
+  if (travado && e.deltaY < 0) { travado = false; clearTimeout(soltaTrava); return true; }   // quis subir: sobe na hora
+  if (travado) {                                           // assentando: absorve o embalo do mesmo giro
+    if (e.event.cancelable) e.event.preventDefault();
+    return false;
+  }
+  if (e.deltaY <= 0) return true;                          // só descendo
+  const alvo = travas().find(t => lenis.scroll < t - 1 && lenis.targetScroll + e.deltaY >= t - 1);   // a seção que este giro passaria
+  if (alvo === undefined) return true;
+  if (e.event.cancelable) e.event.preventDefault();
+  travado = true; travaParou = false;
+  const longe = (alvo - lenis.scroll) / innerHeight;      // desacelera até a seção (com hora certa para acabar, e então conta a pausa)
+  const dur = Math.min(.9, .4 + .35 * longe), chegou = () => { if (!travaParou) { travaParou = true; armaSoltura(); } };
+  lenis.scrollTo(alvo, { force: true, duration: dur, easing: t => 1 - Math.pow(1 - t, 3), onComplete: chegou });
+  setTimeout(chegou, dur * 1000 + 150);                    // garantia: se outra rolagem interromper a chegada, a roda nunca fica presa
+  return false;
+}
+
+/* ---------- Passagem do passeio para a ficha: uma janela se abre no meio da tela ----------
+   A cena nova não sobe da borda: ela fica parada e aparece por uma fresta de luz no meio da tela, que vira uma janela
+   e se abre até a tela inteira. A cena de trás chega um pouco mais perto e escurece. É da mesma família da porta. */
+const fioJanela = document.querySelector(".fio-janela"), recortes = [];
+function janela(el, p, zoom) {   // el: o que entra (a ficha, ou o palco de uma cena); p: 0 = fechada, 1 = tela inteira
+  if (p <= 0 || p >= 1) {
+    gsap.set(el, { clearProps: "transform,clipPath" }); if (zoom) gsap.set(zoom, { scale: 1 });
+    fioJanela.style.opacity = 0; return;
+  }
+  const vw = innerWidth, vh = innerHeight;
+  const a = gsap.parseEase("power2.out")(Math.min(1, p / .42));              // 1) a fresta de luz se abre e vira janela
+  const b = gsap.parseEase("power3.inOut")(Math.max(0, (p - .3) / .7));       // 2) a janela cresce até a tela inteira
+  const top = vh * (.5 - .3 * a) * (1 - b), lado = vw * (.33 - .1 * a) * (1 - b), r = 8 * (1 - b);
+  const baixo = el.offsetHeight - vh + top;                                   // a ficha pode ser mais alta que a tela
+  gsap.set(el, { y: -vh * (1 - p) });                                         // fica parada na tela enquanto a página sobe
+  el.style.clipPath = `inset(${top}px ${lado}px ${baixo}px ${lado}px round ${r}px)`;
+  if (zoom) gsap.set(zoom, { scale: 1.1 - .1 * gsap.parseEase("power2.out")(p) });   // lá dentro, a cena assenta devagar
+  gsap.set(fioJanela, { x: lado, y: top, width: vw - 2 * lado, height: Math.max(0, vh - 2 * top), borderRadius: r, opacity: Math.min(1, p / .12) * (1 - b) * .9 });
+}
+function passagem(sai, entra) {   // sai: a cena que fica para trás; entra: a seção que aparece pela janela
+  const secao = document.querySelector(entra), el = secao.classList.contains("cena") ? secao.querySelector(".palco") : secao;
+  const zoom = el === secao ? null : el.querySelector("canvas.quadros");
+  recortes.push(el);
+  ScrollTrigger.create({ trigger: secao, start: "top bottom", end: "top top", onUpdate: st => janela(el, st.progress, zoom),
+    onLeave: () => janela(el, 1, zoom), onLeaveBack: () => janela(el, 0, zoom) });
+  const vai = { ease: "none", scrollTrigger: { trigger: secao, start: "top bottom", end: "top top", scrub: true } };
+  gsap.fromTo(sai + " .sombra", { opacity: 0 }, { opacity: .45, ...vai });
+  gsap.fromTo(sai + " canvas.quadros", { scale: 1 }, { scale: 1.05, immediateRender: false, ...vai });   // a cena de trás chega um pouco mais perto
+}
+// antes de medir a página, tira o deslocamento e o recorte (assim as medidas ficam certas); depois cada janela se refaz
+ScrollTrigger.addEventListener("refreshInit", () => recortes.forEach(el => gsap.set(el, { clearProps: "transform,clipPath" })));
+
+/* ---------- A porta: o passeio aparece num recorte do tamanho da porta e se abre até a tela inteira ---------- */
+const palcoPasseio = document.querySelector("#passeio .palco"), moldura = document.querySelector(".moldura");
+const canvasPasseio = document.querySelector("#passeio canvas.quadros");
+function porta(t) {   // t: 0 = nada; até 0,3 a porta abre (uma fresta que alarga); depois o recorte cresce até a tela inteira
+  const vw = innerWidth, vh = innerHeight;
+  const pw = Math.max(110, Math.min(vw * .13, vh * .3)), ph = vh * .58;          // largura e altura da porta
+  const T = vh * .24, B = vh - T - ph;                                          // apoiada no chão da cena
+  let top, bot, lado, brilho;
+  if (t <= 0) { top = vh / 2; bot = vh / 2; lado = vw / 2; brilho = 0; }
+  else if (t < .3) {                                                            // 1) a porta abre
+    const e = gsap.parseEase("power2.out")(t / .3);
+    top = T; bot = B; lado = (vw - pw * e) / 2; brilho = 1;
+  } else {                                                                      // 2) o recorte cresce
+    const e = gsap.parseEase("power3.inOut")((t - .3) / .7);
+    top = T * (1 - e); bot = B * (1 - e); lado = (vw - pw) / 2 * (1 - e); brilho = 1 - e;
+  }
+  palcoPasseio.style.clipPath = t >= 1 ? "none" : `inset(${top}px ${lado}px ${bot}px ${lado}px)`;
+  gsap.set(moldura, { top, left: lado, right: lado, height: Math.max(0, vh - top - bot), opacity: t <= 0 || t >= 1 ? 0 : brilho * .9 });
+  gsap.set(canvasPasseio, { scale: 1.18 - .18 * gsap.utils.clamp(0, 1, (t - .3) / .7) });
+}
+// a moldura (fio de luz em volta da porta) fica presa na tela, junto com o palco
+moldura.style.position = "fixed"; moldura.style.zIndex = 3;
+porta(0);
+if (!reduzido) {
+  ScrollTrigger.create({ trigger: "#passeio", start: "top top", end: "top -100%", onUpdate: st => porta(st.progress),
+    onLeave: () => porta(1), onLeaveBack: () => porta(0) });
+  gsap.fromTo("#volta .sombra", { opacity: 0 }, { opacity: .4, ease: "none", scrollTrigger: { trigger: "#passeio", start: "top top", end: "top -100%", scrub: true } });
+  // depois do passeio vem a ficha: ela aparece por uma janela que se abre no meio da tela
+  passagem("#passeio", ".ficha");
+} else porta(1);
+ScrollTrigger.create({ trigger: "#passeio", start: "top top", end: "bottom top", onToggle: st => { if (!st.isActive) moldura.style.opacity = 0; } });
+
+/* ---------- Fotos fixas (várias larguras: o navegador escolhe) ---------- */
+document.querySelectorAll("[data-foto]").forEach(im => {
+  const n = im.dataset.foto, ls = im.dataset.larguras.split(",");
+  im.srcset = ls.map(l => `fotos/${n}-${l}.webp ${l}w`).join(", "); im.src = `fotos/${n}-${ls[1] || ls[0]}.webp`;
+});
+gsap.to(".ficha .foto img", { scale: 1, ease: "none", scrollTrigger: { trigger: ".ficha", start: "top bottom", end: "bottom top", scrub: true } });
+gsap.to(".visita .fundo img", { scale: 1, ease: "none", scrollTrigger: { trigger: ".visita", start: "top bottom", end: "bottom bottom", scrub: true } });
+
+/* ---------- Números da ficha: contam do zero quando aparecem ---------- */
+// a ficha chega por uma janela: os textos e a contagem só começam quando a janela já está quase na tela inteira
+// (ou quando eles entram na tela, se a ficha for mais alta que a tela, como no celular)
+const naFicha = (sel, ficha, tela) => () => Math.max(topoReal(document.querySelector(".ficha")) - innerHeight * ficha, topoReal(document.querySelector(sel)) - innerHeight * tela);
+const fmt = new Intl.NumberFormat("pt-BR");
+document.querySelectorAll("[data-num]").forEach(el => {
+  const alvo = +el.dataset.num, o = { v: 0 };
+  if (reduzido) return;
+  el.textContent = "0";
+  ScrollTrigger.create({ trigger: ".dados", start: naFicha(".dados", .12, .92), once: true, onEnter: () =>
+    gsap.to(o, { v: alvo, duration: 2.2, ease: "power3.out", onUpdate: () => el.textContent = fmt.format(Math.round(o.v)) }) });
+});
+
+/* ---------- Entradas suaves das outras partes ---------- */
+if (!reduzido) {
+  const sobe = (alvo, gatilho, inicio = "top 75%", extra = {}) => gsap.from(alvo, { y: 34, opacity: 0, duration: 1.2, stagger: .1, ease: "power3.out", scrollTrigger: { trigger: gatilho, start: inicio }, ...extra });
+  sobe(".ficha .cabeca > *", ".ficha", "top 30%");
+  sobe(".dados > div", ".dados", naFicha(".dados", .16, .94));
+  sobe(".tem-na-casa li", ".tem-na-casa", naFicha(".tem-na-casa", .1, .97));
+  sobe(".detalhes .cab > div > *, .detalhes .cab p", ".detalhes");
+  sobe(".painel", ".paineis", "top 82%", { y: 60 });
+  sobe(".local > div:first-child > *", ".local");
+  sobe(".distancias li", ".distancias", "top 85%");
+  sobe(".visita .caixa > *", ".visita", "top 25%");
+  // o nome sobe devagar de trás das árvores enquanto o fim da página entra na tela
+  gsap.fromTo(".jardim-final .gigante", { yPercent: 55 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".rodape", start: "top bottom", end: "bottom bottom", scrub: .8 } });
+  // mapa: o rio e as estradas se desenham, os lugares aparecem
+  document.querySelectorAll(".mapa .rio, .mapa .rio-fio, .mapa .estrada").forEach(p => {
+    const L = p.getTotalLength(); const tracos = p.getAttribute("stroke-dasharray");
+    if (tracos) { gsap.from(p, { opacity: 0, duration: 1.4, scrollTrigger: { trigger: ".mapa", start: "top 75%" } }); return; }
+    gsap.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 2.6, ease: "power2.inOut", scrollTrigger: { trigger: ".mapa", start: "top 78%" } });
+  });
+  gsap.from(".mapa .lugar, .mapa > text", { opacity: 0, y: 8, duration: .8, stagger: .15, delay: 1, ease: "power2.out", scrollTrigger: { trigger: ".mapa", start: "top 78%" } });
+  // última tela: a foto nasce como um quadro no meio do travertino e se abre até a tela inteira
+  gsap.fromTo(".visita .fundo", { clipPath: "inset(16% 12% 16% 12% round 4px)" },
+    { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "power1.inOut", scrollTrigger: { trigger: ".visita", start: "top bottom", end: "top 15%", scrub: .6 } });
+}
+
+/* ---------- O menu some quando a pessoa rola para baixo e volta quando ela sobe ---------- */
+const topo = document.querySelector(".topo");
+ScrollTrigger.create({ start: 0, end: "max", onUpdate: st => topo.classList.toggle("escondido", st.direction > 0 && st.scroll() > innerHeight * .5) });
+
+/* ---------- O menu fica escuro sobre as partes claras ---------- */
+[".claro-bloco", ".rodape"].forEach(s => ScrollTrigger.create({ trigger: s, start: "top 60px", end: "bottom 60px", toggleClass: { targets: ".topo", className: "claro" } }));
+// o menu só aparece sobre as cenas de imagem (volta e passeio); da ficha até o fim ele some, para não ficar em cima dos textos
+ScrollTrigger.create({ trigger: ".ficha", start: "top 90px", end: "max", toggleClass: { targets: ".topo", className: "fora" } });
+
+/* ---------- Painéis: abrem ao passar o mouse; sozinhos, trocam a cada 5 s ---------- */
+const paineis = [...document.querySelectorAll(".painel")]; let pAtivo = 0, pTimer = null, mexeu = false;
+function ativa(i) {
+  pAtivo = i; paineis.forEach((p, k) => p.classList.toggle("ativo", k === i));
+  gsap.killTweensOf(".tempo"); gsap.set(".tempo", { scaleX: 0 });
+  if (!mexeu && !reduzido) gsap.to(paineis[i].querySelector(".tempo"), { scaleX: 1, duration: 5, ease: "none" });
+}
+paineis.forEach((p, i) => {
+  const vai = () => { mexeu = true; clearInterval(pTimer); ativa(i); };
+  p.addEventListener("mouseenter", () => matchMedia("(hover: hover)").matches && vai());
+  p.addEventListener("click", vai); p.addEventListener("focus", vai);
+});
+ScrollTrigger.create({ trigger: ".paineis", start: "top 75%", once: true, onEnter: () => {
+  ativa(0); if (!reduzido) pTimer = setInterval(() => { if (!mexeu) ativa((pAtivo + 1) % paineis.length); }, 5000);
+} });
+
+/* ---------- Abertura: espera o começo da volta e abre a fresta ---------- */
+const linhaCarga = document.querySelector(".abertura .linha b"), porcento = document.getElementById("porcento");
+let carga = { v: 0 }, alvoCarga = 0;
+const ESPERA_ABERTURA = 1;   // segundos que a tela de carregamento fica parada em 100% antes de abrir
+// a barra só recomeça quando anda: antes, cada imagem que chegava reiniciava a animação e a cortina só abria no fim de tudo
+function avanca(fr) { if (fr <= alvoCarga) return; alvoCarga = fr; gsap.to(carga, { v: alvoCarga, duration: .6, overwrite: true, onUpdate: () => { linhaCarga.style.transform = `scaleX(${carga.v})`; porcento.textContent = Math.round(carga.v * 100); }, onComplete: () => { if (carga.v >= 1) gsap.delayedCall(ESPERA_ABERTURA, abre); } }); }
+gsap.from(".abertura .miolo > *", { opacity: 0, y: 18, duration: 1.4, stagger: .12, ease: "power3.out" });
+function sobeTitulo() {
+  if (reduzido) { tit.letras.forEach(l => l.sobe = 1); desenhaTitulo(); return; }
+  gsap.to(tit.letras, { sobe: 1, duration: 2.6, ease: "expo.out", stagger: .085, onUpdate: () => desenhaTitulo() });
+}
+function abre() {
+  if (aberta) return; aberta = true;
+  scrollTo(0, 0); lenis && lenis.scrollTo(0, { immediate: true, force: true });   // a casa abre sempre do começo, mesmo depois de recarregar
+  const tl = gsap.timeline({ onComplete: () => { document.querySelector(".abertura").remove(); lenis && lenis.start(); } });
+  tl.to(".abertura .miolo", { opacity: 0, y: -14, duration: .5, ease: "power2.in" })
+    .to(".abertura .cima", { yPercent: -100, duration: reduzido ? .01 : 1.5, ease: "expo.inOut" }, "<.2")
+    .to(".abertura .baixo", { yPercent: 100, duration: reduzido ? .01 : 1.5, ease: "expo.inOut" }, "<")
+    .from("#volta canvas.quadros", { scale: 1.08, duration: 2.4, ease: "expo.out" }, "<.3")
+    .add(sobeTitulo, "<.35")
+    .from(".topo", { opacity: 0, y: -12, duration: 1, clearProps: "transform" }, "<.6")
+    .to(baseHero, { opacity: 1, duration: 1.2 }, "<.3")
+    .add(() => document.querySelectorAll("#volta .legenda").forEach(x => mostraTexto(x, stVolta.progress)));
+}
+let fracVolta = 0, fracMasc = 0;
+const PRONTOS = 2;   // quadros da volta prontos para abrir: a abertura mostra só o primeiro; os outros decodificam enquanto o nome sobe
+const junta = () => avanca(.75 * Math.min(1, fracVolta * VOLTA.total / PRONTOS) + .25 * fracMasc);
+Promise.all([carregaMascaras(), fonteTitulo]).then(() => { fracMasc = 1; junta(); volta.desenha(0); });
+VOLTA.aoAvancar = fr => { fracVolta = fr; junta(); };
+foco = () => {   // carrega primeiro a cena onde a pessoa está, ou a próxima, se ela já estiver chegando (duas telas e meia antes)
+  if (!aberta) return volta;                     // durante a abertura, só importa o começo da volta
+  const y = scrollY + innerHeight * 2.5;
+  return y < stPasseio.start ? volta : passeio;
+};
+volta.carrega(0).then(() => volta.desenha(0));
+bombeia();
+setTimeout(() => avanca(1), 6000);   // se estiver lento, abre assim mesmo
+
+/* ---------- Links do site: corte (fecha, pula, abre). Nunca rola a página de volta. ---------- */
+function vaiPara(alvo, depois = 0) {
+  const el = document.querySelector(alvo); if (!el) return;
+  const c = document.querySelector(".corte");
+  gsap.timeline()
+    .to(c, { opacity: 1, duration: .4, ease: "power2.in" })
+    .add(() => {
+      const y = topoReal(el) + depois * innerHeight;
+      if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo(0, y);
+      ScrollTrigger.update();
+    })
+    .to(c, { opacity: 0, duration: .6, ease: "power2.out" }, "+=.1");
+}
+document.querySelectorAll("[data-ir]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); vaiPara(a.getAttribute("href"), +(a.dataset.depois || 0)); }));
+
+/* ---------- Formulário: abre o WhatsApp com a mensagem pronta ---------- */
+document.getElementById("form-visita").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const msg = `Olá! Sou ${f.get("nome")} e quero agendar uma visita à Residência Caraíba, de preferência ${f.get("turno")}.` + (f.get("fone") ? ` Meu WhatsApp: ${f.get("fone")}.` : "");
+  window.open((WHATSAPP ? `https://wa.me/${WHATSAPP}` : "https://wa.me/") + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+});
+</script>
+</body>
+</html>
