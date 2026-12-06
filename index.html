@@ -592,7 +592,9 @@ function criaSequencia(canvas, seq) {
       abrindo.delete(i);
       if (ger !== geracao) { b.close(); return; }                          // a tela mudou de tamanho no meio: esse não serve mais
       abertos.set(i, b);
-      if (Math.abs(i - atual) < 2 || mostrado < 0) redesenha();
+      // redesenha se este quadro está mais perto da posição do que o que está na tela
+      // (internet lenta: o quadro certo chega depois, e a tela tem que trocar sem esperar a pessoa rolar de novo)
+      if (mostrado < 0 || Math.abs(i - atual) < Math.abs(mostrado - atual)) redesenha();
       fecha(); prepara();
     }, () => { abrindo.delete(i); });
   }
@@ -625,7 +627,7 @@ function criaSequencia(canvas, seq) {
     if (pos !== atual) sentido = pos > atual ? 1 : -1;
     atual = pos; usado = performance.now();
     const c = Math.round(pos); let k = -1;
-    for (let d = 0; d <= 10 && k < 0; d++) { if (abertos.has(c - sentido * d)) k = c - sentido * d; else if (abertos.has(c + sentido * d)) k = c + sentido * d; }
+    for (let d = 0; d <= JANELA.frente && k < 0; d++) { if (abertos.has(c - sentido * d)) k = c - sentido * d; else if (abertos.has(c + sentido * d)) k = c + sentido * d; }
     prepara();
     if (k < 0) return;                                                      // nada aberto ainda: fica o que já está na tela
     const b = abertos.get(k);
