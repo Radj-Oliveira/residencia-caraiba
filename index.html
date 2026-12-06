@@ -514,7 +514,9 @@ history.scrollRestoration = "manual"; scrollTo(0, 0);
 const dpr = Math.min(devicePixelRatio || 1, 2);
 const largNecessaria = Math.max(innerWidth, innerHeight * 16 / 9) * dpr;   // a foto cobre a tela inteira
 const TAMANHOS = [2560, 1920, 1080];
-const tam = largNecessaria > 2100 ? 2560 : largNecessaria > 1250 ? 1920 : 1080;
+// no celular, no máximo 1920: na tela em pé a conta pede 2560, que pesa 750 KB por quadro, e a volta demoraria a aparecer
+const maxTela = matchMedia("(hover: none)").matches ? 1920 : 2560;
+const tam = Math.min(maxTela, largNecessaria > 2100 ? 2560 : largNecessaria > 1250 ? 1920 : 1080);
 const opcoes = TAMANHOS.filter(t => t <= tam);    // se faltar a maior, tenta a próxima
 const nome = (pasta, t, i) => `${pasta}/${t}/${String(i + 1).padStart(4, "0")}.webp`;
 // lista das imagens que já existem (quadros/lista.js, feita pelo scripts/atualiza_site.py): só pede o que existe
