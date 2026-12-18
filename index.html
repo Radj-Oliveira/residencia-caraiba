@@ -275,6 +275,27 @@ img { display: block; max-width: 100%; }
   .ficha { padding-top: 64px; gap: 24px; }
   .paineis { height: 84vh; }
 }
+/* celular em pé: a volta e o interior viram vídeo (liso no aparelho) e a visita ganha um desenho claro */
+.cena video.filme { display: none; }
+html.cel-video .cena video.filme { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity .9s; }
+html.cel-video .cena video.filme.no-ar { opacity: 1; }
+html.cel-video #volta video.filme { transition-delay: .5s; }
+html.cel-video #volta { height: 280vh !important; }
+html.cel-video #passeio { height: 530vh !important; }
+html.cel-video .visita { display: block; padding: 0 0 48px; background: var(--pedra); color: var(--tinta); }
+html.cel-video .visita .fundo { position: relative; height: 64svh; }
+html.cel-video .visita .fundo::after { background: linear-gradient(0deg, rgba(14,12,9,.8) 0%, rgba(14,12,9,.34) 30%, rgba(14,12,9,0) 55%); }
+html.cel-video .visita .caixa { width: 100%; margin: -108px 0 0; padding: 0 var(--margem); }
+html.cel-video .visita h2 { color: var(--branco); }
+html.cel-video .visita .caixa > p { margin-top: 56px; color: var(--tinta-2); }
+html.cel-video .cartao { margin-top: 28px; padding: 0; background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+html.cel-video .campo > span, html.cel-video .grupo > span, html.cel-video .cartao .nota { color: var(--tinta-2); }
+html.cel-video .campo input { color: var(--tinta); border-bottom-color: rgba(23,20,15,.25); }
+html.cel-video .campo input::placeholder { color: rgba(23,20,15,.4); }
+html.cel-video .turno { background: rgba(23,20,15,.06); border-color: rgba(23,20,15,.1); }
+html.cel-video .turno span { color: var(--tinta-2); }
+html.cel-video .turno input:checked + span { color: var(--branco); }
+html.cel-video .turno .marcador { background: var(--tinta); }
 @media (prefers-reduced-motion: reduce) { .dica i, .mapa .pulso { animation: none; } }
 </style>
 </head>
@@ -313,6 +334,7 @@ img { display: block; max-width: 100%; }
       <canvas class="quadros" aria-label="A câmera dá a volta inteira na casa"></canvas>
       <!-- o nome grande fica entre o céu e a casa: desenhado neste canvas, com a casa recortada por cima -->
       <canvas class="titulo" aria-hidden="true"></canvas>
+      <video class="filme" data-src="video/volta-cel.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
       <h1 class="so-leitor">Residência Caraíba</h1>
       <div class="veu"></div>
       <div class="base-hero">
@@ -346,6 +368,7 @@ img { display: block; max-width: 100%; }
   <section class="cena sobre-foto" id="passeio" style="height: 920vh">
     <div class="palco">
       <canvas class="quadros" aria-label="Passeio por dentro da casa"></canvas>
+      <video class="filme" data-src="video/passeio-cel.mp4" muted playsinline preload="none" aria-hidden="true"></video>
       <div class="veu"></div>
       <div class="legenda" data-de="0" data-ate=".17">
         <span class="rotulo">01 · A chegada</span>
@@ -518,7 +541,16 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";   // a
 scrollTo(0, 0);
 gsap.ticker.lagSmoothing(0);   // as animações terminam no tempo certo mesmo se o computador engasgar
 const reduzido = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let aberta = false;
+let aberta = false, abriuEm = 0;
+
+/* Celular em pé: arrastar quadro a quadro engasgava. A volta vira vídeo e, no passeio, o dedo leva até a porta;
+   depois que entra, o vídeo roda sozinho. Deitado e no computador continua tudo na mão. */
+const CEL_EM_PE = matchMedia("(hover: none) and (orientation: portrait) and (max-width: 860px)");
+const emFilme = () => CEL_EM_PE.matches && !reduzido;
+const PORTA = 36, VIRA = .65;   // quadro em que a porta ficou para trás; ponto da rolagem em que o vídeo assume
+document.documentElement.classList.toggle("cel-video", emFilme());
+VOLTA.limite = () => emFilme() ? 1 : VOLTA.total;              // no modo vídeo baixa só o que aparece
+PASSEIO.limite = () => emFilme() ? PORTA + 2 : PASSEIO.total;
 
 /* ---------- Rolagem macia (Lenis) ligada ao ScrollTrigger ---------- */
 const lenis = reduzido ? null : new Lenis({ lerp: .09, wheelMultiplier: .85, virtualScroll: e => travaRoda(e) });
@@ -585,12 +617,13 @@ function criaSequencia(canvas, seq) {
   // qual quadro baixar agora: primeiro os que estão perto de onde a pessoa está (mais à frente que atrás),
   // depois a cena toda, de 8 em 8, de 4 em 4... até preencher tudo
   const ordemFina = []; { const v = new Set(); for (const p of [8, 4, 2, 1]) for (let i = 0; i < seq.total; i += p) if (!v.has(i)) { v.add(i); ordemFina.push(i); } }
-  let cursor = 0;
+  let cursor = 0, maxAntes = 0;
   function proximo(soPerto) {
-    const c = Math.round(atual);
-    for (let d = 0; d <= 24; d++) for (const i of d <= 6 ? [c + d, c - d] : [c + d]) if (i >= 0 && i < seq.total && !pedidos[i]) return i;
+    const c = Math.round(atual), max = seq.limite ? seq.limite() : seq.total;
+    if (max !== maxAntes) { maxAntes = max; cursor = 0; }
+    for (let d = 0; d <= 24; d++) for (const i of d <= 6 ? [c + d, c - d] : [c + d]) if (i >= 0 && i < max && !pedidos[i]) return i;
     if (soPerto) return -1;
-    while (cursor < ordemFina.length && pedidos[ordemFina[cursor]]) cursor++;
+    while (cursor < ordemFina.length && (pedidos[ordemFina[cursor]] || ordemFina[cursor] >= max)) cursor++;
     return cursor < ordemFina.length ? ordemFina[cursor] : -1;
   }
   // onde a foto fica para cobrir a tela inteira (em pixels do canvas)
@@ -758,17 +791,19 @@ function mostraTexto(t, p) {
 }
 
 /* ---------- Cada cena presa na tela troca as imagens conforme a rolagem ---------- */
-function ligaCena(id, seq, inicio, fim, aoRolar) {
+function ligaCena(id, seq, inicio, fim, aoRolar, noFilme) {
   const estado = { q: 0 }, textos = [...document.querySelectorAll(`#${id} .legenda`)];
   return ScrollTrigger.create({
     trigger: `#${id}`, start: inicio, end: fim,
     onUpdate: st => {
-      gsap.to(estado, { q: st.progress * (seq.total - 1), duration: reduzido ? 0 : SUAVE, ease: "power2.out", overwrite: true,
+      const f = emFilme();
+      gsap.to(estado, { q: f ? noFilme(st.progress) : st.progress * (seq.total - 1), duration: reduzido ? 0 : SUAVE, ease: "power2.out", overwrite: true,
         onUpdate: () => seq.desenha(estado.q) });
+      if (f) return;                                                          // textos e contadores seguem o vídeo
       textos.forEach(t => mostraTexto(t, st.isActive ? st.progress : -1));   // saiu da cena (até num pulo): o texto sai antes de a próxima entrar
       aoRolar && aoRolar(st.progress);
     },
-    onToggle: st => textos.forEach(t => mostraTexto(t, st.isActive ? st.progress : -1))
+    onToggle: st => emFilme() || textos.forEach(t => mostraTexto(t, st.isActive ? st.progress : -1))
   });
 }
 
@@ -778,7 +813,7 @@ const stVolta = ligaCena("volta", volta, "top top", "bottom 200%", p => {
   graus.textContent = Math.round(p * 360) + "°";
   const a = gsap.utils.clamp(0, 1, p / .1); tit.afunda = a * a; desenhaTitulo();
   if (aberta) gsap.to(baseHero, { opacity: p < .06 ? 1 : 0, duration: .5, overwrite: true });
-});
+}, () => 0);
 // O passeio começa depois que a porta abre e termina antes de a ficha subir
 const caps = [...document.querySelectorAll(".capitulos li")], limites = [0, .19, .44, .68, .84];
 const barra = document.querySelector(".progresso");
@@ -786,6 +821,56 @@ const stPasseio = ligaCena("passeio", passeio, "top -100%", "bottom 200%", p => 
   let k = 0; limites.forEach((l, i) => { if (p >= l) k = i; });
   caps.forEach((c, i) => c.classList.toggle("ativo", i === k));
   barra.style.transform = `scaleX(${p})`;
+}, p => Math.min(1, p / VIRA) * PORTA);
+
+/* ---------- Celular em pé: quem manda nos textos é o vídeo ---------- */
+const filmeVolta = document.querySelector("#volta video.filme"), filmePasseio = document.querySelector("#passeio video.filme");
+const textosVolta = [...document.querySelectorAll("#volta .legenda")], textosPasseio = [...document.querySelectorAll("#passeio .legenda")];
+const dica = document.querySelector(".dica");
+let afundou = false, capaVisivel = null;
+const carregaFilme = v => { if (!v.getAttribute("src")) { v.muted = true; v.src = v.dataset.src; } };
+function liga(v, sim) {
+  if (sim) { carregaFilme(v); if (v.paused && !v.ended) v.play().catch(() => {}); } else if (!v.paused) v.pause();
+}
+[filmeVolta, filmePasseio].forEach(v => v.addEventListener("playing", () => v.classList.add("no-ar")));
+function filme() {
+  if (!emFilme() || !aberta) return;
+  if (dica.firstChild.textContent !== "Deslize para entrar") dica.firstChild.textContent = "Deslize para entrar";
+  const y = scrollY, h = innerHeight;
+  // a volta: depois que o nome sobe, ele desce atrás da casa e o vídeo começa
+  const naVolta = y < stPasseio.start, esperou = performance.now() - abriuEm > 5600;
+  carregaFilme(filmeVolta);
+  liga(filmeVolta, naVolta && esperou);
+  if (filmeVolta.classList.contains("no-ar")) {
+    if (!afundou) { afundou = true; gsap.to(tit, { afunda: 1, duration: .8, ease: "power2.in", onUpdate: () => desenhaTitulo() }); }
+    const p = filmeVolta.currentTime / (filmeVolta.duration || 20), livre = y < stPasseio.start - h * .7;
+    graus.textContent = Math.round(p * 360) + "°";
+    textosVolta.forEach(t => mostraTexto(t, livre ? p : -1));
+    const capa = livre && p < .13; if (capa !== capaVisivel) { capaVisivel = capa; gsap.to(baseHero, { opacity: capa ? 1 : 0, duration: .5, overwrite: true }); }
+  }
+  // o passeio: até a porta vai no dedo; dentro da casa roda sozinho
+  const chegou = y >= stPasseio.start - 2, depois = y > stPasseio.end + h;
+  const dentro = chegou && !depois && stPasseio.progress >= VIRA;
+  if (y > stPasseio.start - h * 1.6) carregaFilme(filmePasseio);
+  liga(filmePasseio, dentro);
+  if (!dentro && stPasseio.progress < VIRA && filmePasseio.classList.contains("no-ar")) { filmePasseio.classList.remove("no-ar"); filmePasseio.currentTime = 0; }
+  let q = -1;
+  if (chegou && !depois) {
+    const quadro = dentro ? PORTA + filmePasseio.currentTime / (filmePasseio.duration || 12) * (PASSEIO.total - 1 - PORTA)
+                          : Math.min(1, stPasseio.progress / VIRA) * PORTA;
+    q = quadro / (PASSEIO.total - 1);
+    let k = 0; limites.forEach((l, i) => { if (q >= l) k = i; });
+    caps.forEach((c, i) => c.classList.toggle("ativo", i === k));
+    barra.style.transform = `scaleX(${q})`;
+  }
+  textosPasseio.forEach(t => mostraTexto(t, q));
+}
+gsap.ticker.add(filme);
+addEventListener("touchend", filme, { passive: true });    // se o aparelho barrar o início automático, o toque libera
+CEL_EM_PE.addEventListener("change", () => {               // girou o aparelho: troca de modo
+  document.documentElement.classList.toggle("cel-video", emFilme());
+  if (!emFilme()) { [filmeVolta, filmePasseio].forEach(v => { v.pause(); v.classList.remove("no-ar"); }); afundou = false; capaVisivel = null; dica.firstChild.textContent = "Role para dar a volta"; }
+  ScrollTrigger.refresh(); ScrollTrigger.update(); bombeia();
 });
 
 
@@ -851,7 +936,7 @@ function travas() {   // onde a página para em cada seção (só caixas que nã
     Math.round(topoDe(q(".ficha"))),                                                  // a ficha: a foto ocupa a tela inteira
     centra(topoDe(q("#detalhes .cab")), fundoDe(q("#detalhes .paineis"))),            // Detalhes: título e painéis
     centra(Math.min(...local.map(topoDe)), Math.max(...local.map(fundoDe))),          // Localização: texto e mapa
-    Math.round(fundoDe(visita) - innerHeight),                                         // Visita: o cartão inteiro, embaixo
+    Math.round(emFilme() ? topoDe(visita) : fundoDe(visita) - innerHeight),           // Visita: o cartão inteiro, embaixo (celular em pé: a foto no topo)
   ];
 }
 function armaSoltura() { clearTimeout(soltaTrava); soltaTrava = setTimeout(() => { travado = false; }, TRAVA.solta); }   // solta sempre, girando ou não
@@ -934,7 +1019,7 @@ if (!reduzido) {
     onLeave: () => porta(1), onLeaveBack: () => porta(0) });
   gsap.fromTo("#volta .sombra", { opacity: 0 }, { opacity: .4, ease: "none", scrollTrigger: { trigger: "#passeio", start: "top top", end: "top -100%", scrub: true } });
   // depois do passeio vem a ficha: ela aparece por uma janela que se abre no meio da tela
-  passagem("#passeio", ".ficha");
+  if (!matchMedia("(hover: none)").matches) passagem("#passeio", ".ficha");   // no toque a janela cortava o texto
 } else porta(1);
 ScrollTrigger.create({ trigger: "#passeio", start: "top top", end: "bottom top", onToggle: st => { if (!st.isActive) moldura.style.opacity = 0; } });
 
@@ -980,7 +1065,7 @@ if (!reduzido) {
   });
   gsap.from(".mapa .lugar, .mapa > text", { opacity: 0, y: 8, duration: .8, stagger: .15, delay: 1, ease: "power2.out", scrollTrigger: { trigger: ".mapa", start: "top 78%" } });
   // última tela: a foto nasce como um quadro no meio do travertino e se abre até a tela inteira
-  gsap.fromTo(".visita .fundo", { clipPath: "inset(16% 12% 16% 12% round 4px)" },
+  if (!toque) gsap.fromTo(".visita .fundo", { clipPath: "inset(16% 12% 16% 12% round 4px)" },
     { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "power1.inOut", scrollTrigger: { trigger: ".visita", start: "top bottom", end: "top 15%", scrub: .6 } });
 }
 
@@ -1021,7 +1106,7 @@ function sobeTitulo() {
   gsap.to(tit.letras, { sobe: 1, duration: 2.6, ease: "expo.out", stagger: .085, onUpdate: () => desenhaTitulo() });
 }
 function abre() {
-  if (aberta) return; aberta = true;
+  if (aberta) return; aberta = true; abriuEm = performance.now();
   scrollTo(0, 0); lenis && lenis.scrollTo(0, { immediate: true, force: true });   // a casa abre sempre do começo, mesmo depois de recarregar
   const tl = gsap.timeline({ onComplete: () => { document.querySelector(".abertura").remove(); lenis && lenis.start(); } });
   tl.to(".abertura .miolo", { opacity: 0, y: -14, duration: .5, ease: "power2.in" })
@@ -1034,7 +1119,7 @@ function abre() {
     .add(() => document.querySelectorAll("#volta .legenda").forEach(x => mostraTexto(x, stVolta.progress)));
 }
 let fracVolta = 0, fracMasc = 0;
-const PRONTOS = 2;   // quadros da volta prontos para abrir: a abertura mostra só o primeiro; os outros decodificam enquanto o nome sobe
+const PRONTOS = emFilme() ? 1 : 2;   // quadros da volta prontos para abrir: a abertura mostra só o primeiro; os outros decodificam enquanto o nome sobe
 const junta = () => avanca(.75 * Math.min(1, fracVolta * VOLTA.total / PRONTOS) + .25 * fracMasc);
 Promise.all([carregaMascaras(), fonteTitulo]).then(() => { fracMasc = 1; junta(); volta.desenha(0); });
 VOLTA.aoAvancar = fr => { fracVolta = fr; junta(); };
