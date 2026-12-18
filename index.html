@@ -260,6 +260,21 @@ img { display: block; max-width: 100%; }
   .visita .fundo::after { background: linear-gradient(0deg, rgba(14,12,9,.9) 0%, rgba(14,12,9,.74) 52%, rgba(14,12,9,.1) 80%, rgba(14,12,9,0) 100%); }
   .visita .caixa { margin-left: 0; }
 }
+/* celular deitado: pouca altura, textos menores para não cobrir a casa */
+@media (orientation: landscape) and (max-height: 500px) and (hover: none) {
+  .base-hero { flex-direction: row; justify-content: space-between; align-items: flex-end; bottom: 14px; gap: 20px; }
+  .base-hero .frase .rotulo { margin-bottom: 6px; }
+  .base-hero .frase p { font-size: 19px; }
+  .graus { text-align: right; display: block; }
+  .graus .serif { font-size: 28px; }
+  .legenda { bottom: 22px; max-width: 64vw; }
+  .legenda .rotulo { margin-bottom: 8px; }
+  .legenda h2 { font-size: 32px; }
+  .legenda p { margin-top: 8px; font-size: 13px; }
+  .capitulos { display: none; }
+  .ficha { padding-top: 64px; gap: 24px; }
+  .paineis { height: 84vh; }
+}
 @media (prefers-reduced-motion: reduce) { .dica i, .mapa .pulso { animation: none; } }
 </style>
 </head>
@@ -685,7 +700,7 @@ function ajustaTitulo() {
 function desenhaTitulo(q) {
   if (q) tit.ultimo = q; const u = tit.ultimo;
   tctx.clearRect(0, 0, tela.width, tela.height);
-  if (!u || !tit.fonte || tit.afunda >= 1 || tit.letras[0].sobe <= 0) return;
+  if (!u || !u.a.width || !tit.fonte || tit.afunda >= 1 || tit.letras[0].sobe <= 0) return;
   if (Math.abs(u.k - u.pos) > 1.01) return;                // só sobre o quadro certo (enquanto as imagens chegam)
   let m = -1; for (const d of [0, -1, 1]) if (mascOk[u.k + d]) { m = u.k + d; break; }
   if (m < 0) return;                                       // sem recorte, sem letras: elas nunca podem ficar na frente da casa
@@ -694,11 +709,15 @@ function desenhaTitulo(q) {
   tctx.font = `300 100px "Cormorant Garamond"`;
   const larg100 = tctx.measureText(TITULO).width, cap100 = tctx.measureText("C").actualBoundingBoxAscent;
   // o pé das letras fica atrás da mata (PE_TITULO); o topo para logo abaixo do menu
-  let base = y + PE_TITULO * h; const topoMin = Math.max(y + .06 * h, (W > tela.height ? 82 : 104) * dpr);
-  let f = Math.min((base - topoMin) / (cap100 / 100), .94 * W / (larg100 / 100));
+  // celular: em pé o nome sobe um pouco (a árvore escondia o último "a"); deitado ele não pode encolher até sumir
+  const emPe = toque && innerWidth < 700 && innerHeight > innerWidth, deitado = toque && innerHeight < 500 && innerWidth > innerHeight;
+  let base = y + PE_TITULO * h, topoMin = Math.max(y + .06 * h, (W > tela.height ? 82 : 104) * dpr);
+  if (emPe) topoMin = 86 * dpr;
+  if (deitado) { topoMin = 22 * dpr; base = topoMin + .185 * tela.height; }
+  let f = Math.min((base - topoMin) / (cap100 / 100), (emPe ? .88 : .94) * W / (larg100 / 100));
   f = Math.max(f, 10);
   // tela em pé: as letras ficam limitadas pela largura; sobem para perto do menu e só o pé encosta nas palmeiras
-  base = Math.min(base, topoMin + cap100 / 100 * f * 1.12);
+  base = Math.min(base, topoMin + cap100 / 100 * f * (emPe ? 1 : 1.12));
   tctx.font = `300 ${f}px "Cormorant Garamond"`; tctx.textBaseline = "alphabetic";
   const cap = cap100 / 100 * f, queda = cap * 1.25;       // quanto a letra desce para sumir atrás do horizonte
   let cx = (W - tctx.measureText(TITULO).width) / 2;
